@@ -92,3 +92,33 @@ CREATE GROUP
 ![image](https://github.com/user-attachments/assets/fe2e0a91-1857-4e68-b5c5-39996d7a58ee)
 
 ![image](https://github.com/user-attachments/assets/0ce9d851-8663-40a4-944e-67369a703017)
+
+## HQ-SRV RAID_NOSHADOW LEGENDS 
+
+Добавляем 3 диска scsi по 1 ГБ.
+
+![image](https://github.com/user-attachments/assets/aca70c0a-cceb-40f6-913e-6f19e8d03210)
+
+Результат должен быть подобным.
+
+![image](https://github.com/user-attachments/assets/54f8bcc4-c350-4dbc-89df-96307f67168f)
+
+Ребутаем машину и вписываем lsblk для проверки вставших дисков.
+
+![image](https://github.com/user-attachments/assets/53572307-15b8-46d9-8854-9ebe699a3441)
+
+
+```
+ЕСЛИ НЕ ПОСТАВИЛОСЬ В SDA
+===========
+sudo update-initramfs -u
+```
+
+### MDADM
+
+```
+apt update && apt install mdadm
+```
+```
+mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
+```
