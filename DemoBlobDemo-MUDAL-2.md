@@ -69,3 +69,26 @@ Reboot + log in as
 Administrator
 P@ssw0rd
 ```
+```
+apt-get install -y admc
+```
+```
+admc
+```
+CREATE 5 USERS
+
+![image](https://github.com/user-attachments/assets/0d65b513-1f9d-460d-b5d2-829aed0b5c31)
+
+![image](https://github.com/user-attachments/assets/501cc89f-4108-46ae-8d4f-734c6349f545)
+
+![image](https://github.com/user-attachments/assets/f34a581c-5f7a-4061-9dee-79bc0fa0344c)
+
+CREATE GROUP
+
+![image](https://github.com/user-attachments/assets/d6ee9b2a-f978-408d-bbfc-96c457aad7c3)
+
+![image](https://github.com/user-attachments/assets/587da5ff-58af-45c6-89ee-cbdb423733cb)
+
+![image](https://github.com/user-attachments/assets/fe2e0a91-1857-4e68-b5c5-39996d7a58ee)
+
+![image](https://github.com/user-attachments/assets/0ce9d851-8663-40a4-944e-67369a703017)
