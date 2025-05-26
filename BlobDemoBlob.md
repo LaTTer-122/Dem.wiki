@@ -39,12 +39,15 @@ nano /etc/sysctl.conf
 nano /etc/nftables.conf
 ```
 ![image](https://github.com/user-attachments/assets/b8973866-eb3e-40e7-9d9a-817ada955b6b)
-![image](https://github.com/user-attachments/assets/c21b00ba-ea2a-4d0a-94dd-4774b63142d9)
-
+```
+systemctl restart nftables
+systemctl enable --now nftables
+```
 ```
 Sysctl -p
+/etc/nftables.conf
 ```
-![image](https://github.com/user-attachments/assets/a8b2d4fd-6db7-4982-af50-cc6398d447b6)
+
 
 ## FRR
 ```
@@ -91,3 +94,14 @@ iface tun0 inet tunnel
    endpoint 172.16.4.2
    ttl 255
 ```
+```
+systemctl restart networking
+```
+```
+nano /etc/sysctl.conf
+```
+![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
+```
+nano /etc/nftables.conf
+```
+![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
