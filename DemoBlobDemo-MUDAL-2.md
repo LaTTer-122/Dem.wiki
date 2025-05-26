@@ -63,3 +63,9 @@ apt-get update && apt-get install -y task-auth-ad-sssd
 ![image](https://github.com/user-attachments/assets/92ed10e9-168e-4586-bdad-5a999026c67c)
 
 ![image](https://github.com/user-attachments/assets/0a0eedc1-7958-4af1-90fa-85fb0ffe3b23)
+
+Reboot + log in as
+```
+Administrator
+P@ssw0rd
+```
