@@ -31,7 +31,7 @@ iface tun0 inet tunnel
 ```
 systemctl restart networking
 ```
-```
+``` 
 nano /etc/sysctl.conf
 ```
 ![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
@@ -47,6 +47,15 @@ systemctl enable --now nftables
 Sysctl -p
 /etc/nftables.conf
 ```
+```
+useradd -m -s /bin/bash net_admin
+passwd net_admin
+```
+```
+apt install sudo
+echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+```
+
 
 
 ## FRR
@@ -118,6 +127,15 @@ systemctl enable --now nftables
 Sysctl -p
 /etc/nftables.conf
 ```
+```
+useradd -m -s /bin/bash net_admin
+passwd net_admin
+```
+```
+apt install sudo
+echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+```
+
 ## FRR-BR-RTR
 ![image](https://github.com/user-attachments/assets/737f3ce1-d43e-4254-8fd8-803e586261e1)
 
@@ -137,7 +155,7 @@ systemctl restart frr
 systemctl enable --now frr
 ```
 
-##HQ-SRV
+## HQ-SRV
 
 ```
 hostnamectl set-hostname hq-srv.au-team.irpo; exec bash
@@ -192,24 +210,4 @@ apt install sudo
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
-# USERS HQ-RTR
 
-```
-useradd -m -s /bin/bash net_admin
-passwd net_admin
-```
-```
-apt install sudo
-echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
-```
-
-# USERS BR-RTR
-
-```
-useradd -m -s /bin/bash net_admin
-passwd net_admin
-```
-```
-apt install sudo
-echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
-```
