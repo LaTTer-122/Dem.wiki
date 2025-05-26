@@ -31,3 +31,12 @@ iface tun0 inet tunnel
 ```
 systemctl restart networking
 ```
+```
+nano /etc/sysctl.conf
+```
+![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
+```
+nano /etc/nftables.conf
+```
+![image](https://github.com/user-attachments/assets/b8973866-eb3e-40e7-9d9a-817ada955b6b)
+
