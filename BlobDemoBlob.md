@@ -267,8 +267,7 @@ apt install isc-dhcp-server
 ```
 nano /etc/init.d/isc-dhcp-server
 ```
-
-![image](https://github.com/user-attachments/assets/04bc7e56-dc32-4a82-9ec9-42470b814b8e)
+![image](https://github.com/user-attachments/assets/eac0bc54-7f69-4e59-914b-29037ee05716)
 
 ```
 nano /etc/dhcp/dhcpd.conf
@@ -282,17 +281,21 @@ subnet 192.168.10.0 netmask 255.255.255.240 {
         option domain-name "au-team.irpo";
 }
 ```
+```
 systemctl restart isc-dhcp-server.service
 ```
 
 ### HQ-SRV DNSMASQ
+
 ```
 apt update && apt install -y dnsmasq
 ```
+
 ```
 nano /etc/dnsmasq.conf
 ```
 Чтобы быстро добраться до конца конфига CTRL+END
+
 ```
 domain=au-team.irpo
 
