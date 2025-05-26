@@ -68,6 +68,11 @@ vtysh
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
 
 ![image](https://github.com/user-attachments/assets/ac28924a-4969-430c-b924-b4041194275a)
+
+```
+systemctl restart frr
+systemctl enable --now frr
+```
 ## BR-RTR
 ```
 hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
@@ -112,4 +117,20 @@ systemctl enable --now nftables
 ```
 Sysctl -p
 /etc/nftables.conf
+```
+## FRR-BR-RTR
+![image](https://github.com/user-attachments/assets/737f3ce1-d43e-4254-8fd8-803e586261e1)
+
+![image](https://github.com/user-attachments/assets/39019ea5-4fb2-4c6b-9cf7-0f5b09890cf2)
+
+![image](https://github.com/user-attachments/assets/884bfaf7-2b29-4c5c-a176-c3daf92aa8e8)
+
+![image](https://github.com/user-attachments/assets/6035c821-332c-4c16-9757-a880f145df8f)
+
+![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
+
+![image](https://github.com/user-attachments/assets/942052b2-8141-4927-aebe-025d9674f7 S5d)
+```
+systemctl restart frr
+systemctl enable --now frr
 ```
