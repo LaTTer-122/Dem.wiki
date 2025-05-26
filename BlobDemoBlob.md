@@ -159,6 +159,10 @@ useradd -u 1010 -m -s /bin/bash sshuser
 passwd sshuser
 ```
 ```
+apt install sudo
+echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+```
+```
 ip a
 ```
 ![image](https://github.com/user-attachments/assets/640d0c51-aba6-4f18-bad1-747f164635ee)
@@ -182,4 +186,8 @@ systemctl restart networking
 ```
 useradd -u 1010 -m -s /bin/bash sshuser
 passwd sshuser
+```
+```
+apt install sudo
+echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
