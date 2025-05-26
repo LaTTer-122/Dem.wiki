@@ -49,5 +49,8 @@ samba-tool domain info 127.0.0.1
 
 ### HQ-CLI
 ```
+hostnamectl set-hostname hq-cli.au-team.irpo
+```
+```
 apt-get update && apt-get install -y task-auth-ad-sssd
 ```
