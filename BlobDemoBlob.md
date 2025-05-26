@@ -65,3 +65,29 @@ vtysh
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
 
 ![image](https://github.com/user-attachments/assets/ac28924a-4969-430c-b924-b4041194275a)
+## BR-RTR
+```
+hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
+```
+```
+nano /etc/network/interfaces
+```
+```
+auto ens18
+iface ens18 inet static
+address 172.16.5.2/28
+gateway 172.16.5.1
+
+auto ens19
+iface ens19 inet static
+address 192.168.200.1/27
+
+auto tun0
+iface tun0 inet tunnel
+   mode gre
+   address 172.16.100.2
+   netmask 255.255.255.252
+   local 172.16.5.2
+   endpoint 172.16.4.2
+   ttl 255
+```
