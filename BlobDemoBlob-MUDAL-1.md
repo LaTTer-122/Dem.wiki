@@ -234,6 +234,7 @@ systemctl restart sshd
 
 Заходим в терминал >> su
 
+
 ```
 nano /etc/openssh/sshd_config
 ```
@@ -258,7 +259,9 @@ systemctl restart sshd
 
 ![image](https://github.com/user-attachments/assets/42c11a50-378e-48f7-8a8c-7645d186bfe4)
 
-
+```
+hostnamectl set-hostname hq-cli.au-team.irpo
+```
 ### HQ-RTR ISC-DHCP
 
 ```
