@@ -211,3 +211,48 @@ echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
 
+### HQ-SRV OPENSSH
+```
+apt install open ssh-server openssh-client
+```
+```
+nano /etc/ssh/sshd_config
+```
+![image](https://github.com/user-attachments/assets/71980cc5-efc7-42f2-a419-84b7c6a0888c)
+
+![image](https://github.com/user-attachments/assets/164dd5ba-d2d4-42ad-976d-af1c150c68b5)
+
+```
+echo "Auth acces-niggas only" > /etc/issue.net
+```
+```
+systemctl restart sshd
+```
+
+## HQ-CLI SSH
+
+Заходим в терминал >> su
+
+```
+nano /etc/openssh/sshd_config
+```
+![image](https://github.com/user-attachments/assets/5c90df66-203f-4327-bfa3-d4301039d53f)
+
+![image](https://github.com/user-attachments/assets/75d9685a-2ac0-4afa-959a-091f004c0f9b)
+
+```
+echo "Auth acces-niggas only" > /etc/issue.net
+```
+```
+systemctl restart sshd
+```
+
+Создаем пользователя sshuser
+![image](https://github.com/user-attachments/assets/43139d35-5d17-4316-aa12-4666b0f1b24e)
+
+![image](https://github.com/user-attachments/assets/fd825d51-a678-4f56-9098-4b9110d98dd6)
+
+![image](https://github.com/user-attachments/assets/37ce51ef-4d63-49d6-bf0e-8da75ad0ba47)
+
+![image](https://github.com/user-attachments/assets/42c11a50-378e-48f7-8a8c-7645d186bfe4)
+
