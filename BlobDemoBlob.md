@@ -212,6 +212,7 @@ echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 
 ### HQ-SRV OPENSSH
+
 ```
 apt install open ssh-server openssh-client
 ```
@@ -248,6 +249,7 @@ systemctl restart sshd
 ```
 
 Создаем пользователя sshuser
+
 ![image](https://github.com/user-attachments/assets/43139d35-5d17-4316-aa12-4666b0f1b24e)
 
 ![image](https://github.com/user-attachments/assets/fd825d51-a678-4f56-9098-4b9110d98dd6)
