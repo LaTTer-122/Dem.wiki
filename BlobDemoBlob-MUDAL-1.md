@@ -317,9 +317,11 @@ cname=moodle.au-team.irpo,hq-rtr.au-team.irpo
 nano /usr/share/dnsmasq/init-system-common
 ```
 Ищем
+
 ![image](https://github.com/user-attachments/assets/7d57c48b-fe5c-475e-988c-520c8fa90564)
 
 Убираем --local service
+
 ![image](https://github.com/user-attachments/assets/f94bdce5-afb7-4cbf-b131-5ff406943f6c)
 
 ```
