@@ -25,4 +25,29 @@ samba-tool domain provision
 ```
 ![image](https://github.com/user-attachments/assets/347f61ff-6b9e-4ba9-899c-e93782c003d8)
 
-Стопается - REBOOT MACHINE 
+Стопается - REBOOT MACHINE, 
+```
+AGAIN
+```
+```
+rm -f /etc/samba/smb.conf
+rm -rf /var/lib/samba/
+rm -rf /var/cache/samba/
+mkdir -p /var/lib/samba/sysvol
+```
+```
+samba-tool domain provision
+```
+![image](https://github.com/user-attachments/assets/1ccac0f1-69ee-4f6c-84c3-500980594593)
+
+Устанавливается - Ребутаемо
+
+```
+samba-tool domain info 127.0.0.1
+```
+"Как видим че то не так, надо перезапустить машинку" - Дима©
+
+### HQ-CLI
+```
+apt-get update && apt-get install -y task-auth-ad-sssd
+```
