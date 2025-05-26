@@ -39,4 +39,18 @@ nano /etc/sysctl.conf
 nano /etc/nftables.conf
 ```
 ![image](https://github.com/user-attachments/assets/b8973866-eb3e-40e7-9d9a-817ada955b6b)
+![image](https://github.com/user-attachments/assets/c21b00ba-ea2a-4d0a-94dd-4774b63142d9)
 
+```
+Sysctl -p
+```
+![image](https://github.com/user-attachments/assets/a8b2d4fd-6db7-4982-af50-cc6398d447b6)
+
+## FRR
+```
+apt update && apt install frr
+```
+```
+nano /etc/frr/daemons
+```
+![image](https://github.com/user-attachments/assets/8878f48b-693e-41e2-a8a8-d961c1d2682c)
