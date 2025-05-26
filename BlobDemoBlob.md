@@ -258,3 +258,71 @@ systemctl restart sshd
 
 ![image](https://github.com/user-attachments/assets/42c11a50-378e-48f7-8a8c-7645d186bfe4)
 
+
+### HQ-RTR ISC-DHCP
+
+```
+apt install isc-dhcp-server
+```
+```
+nano /etc/init.d/isc-dhcp-server
+```
+
+![image](https://github.com/user-attachments/assets/04bc7e56-dc32-4a82-9ec9-42470b814b8e)
+
+```
+nano /etc/dhcp/dhcpd.conf
+```
+```
+subnet 192.168.10.0 netmask 255.255.255.240 {
+        range 192.168.10.2 192.168.10.2;
+        option routers 192.168.10.2;
+        option domain-name-servers 192.168.100.2;
+        server-name "au-team";
+        option domain-name "au-team.irpo";
+}
+```
+systemctl restart isc-dhcp-server.service
+```
+
+### HQ-SRV DNSMASQ
+```
+apt update && apt install -y dnsmasq
+```
+```
+nano /etc/dnsmasq.conf
+```
+Чтобы быстро добраться до конца конфига CTRL+END
+```
+domain=au-team.irpo
+
+server=/au-team.irpo/192.168.200.2
+
+server=10.0.1.4
+
+host-record=hq-rtr.au-team.irpo,192.168.100.1
+host-record=hq-srv.au-team.irpo,192.168.100.2
+host-record=hq-cli.au-team.irpo,192.168.10.2
+
+host-record=br-rtr.au-team.irpo,192.168.200.1
+host-record=hq-srv.au-team.irpo,192.168.200.2
+
+cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
+cname=moodle.au-team.irpo,hq-rtr.au-team.irpo
+```
+```
+nano /usr/share/dnsmasq/init-system-common
+```
+Ищем
+![image](https://github.com/user-attachments/assets/7d57c48b-fe5c-475e-988c-520c8fa90564)
+
+Убираем --local service
+![image](https://github.com/user-attachments/assets/f94bdce5-afb7-4cbf-b131-5ff406943f6c)
+
+```
+systemctl restart dnsmasq
+```
+ЗАпускаем HQ-Cli > Terminal > Su > 
+```
+timedatectl set-timezone Asia/Yekaterinburg
+```
