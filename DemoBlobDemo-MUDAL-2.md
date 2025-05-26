@@ -54,3 +54,12 @@ hostnamectl set-hostname hq-cli.au-team.irpo
 ```
 apt-get update && apt-get install -y task-auth-ad-sssd
 ```
+![image](https://github.com/user-attachments/assets/6e5977f9-42fa-4ff7-a557-b1022e649164)
+
+![image](https://github.com/user-attachments/assets/c86796e6-de02-4001-a782-fa8965df287e)
+
+![image](https://github.com/user-attachments/assets/6186a3f5-0002-4176-9b6b-4511a8a5a134)
+
+![image](https://github.com/user-attachments/assets/92ed10e9-168e-4586-bdad-5a999026c67c)
+
+![image](https://github.com/user-attachments/assets/0a0eedc1-7958-4af1-90fa-85fb0ffe3b23)
