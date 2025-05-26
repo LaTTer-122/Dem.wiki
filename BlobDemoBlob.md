@@ -191,3 +191,25 @@ passwd sshuser
 apt install sudo
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
+
+# USERS HQ-RTR
+
+```
+useradd -m -s /bin/bash net_admin
+passwd net_admin
+```
+```
+apt install sudo
+echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+```
+
+# USERS BR-RTR
+
+```
+useradd -m -s /bin/bash net_admin
+passwd net_admin
+```
+```
+apt install sudo
+echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+```
