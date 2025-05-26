@@ -129,7 +129,9 @@ Sysctl -p
 
 ![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
 
-![image](https://github.com/user-attachments/assets/942052b2-8141-4927-aebe-025d9674f7 S5d)
+![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
+
+
 ```
 systemctl restart frr
 systemctl enable --now frr
