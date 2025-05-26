@@ -138,6 +138,7 @@ systemctl enable --now frr
 ```
 
 ##HQ-SRV
+
 ```
 hostnamectl set-hostname hq-srv.au-team.irpo; exec bash
 ```
@@ -152,6 +153,10 @@ gateway 192.168.100.1
 ```
 ```
 systemctl restart networking
+```
+```
+useradd -u 1010 -m -s /bin/bash sshuser
+passwd sshuser
 ```
 ```
 ip a
@@ -173,4 +178,8 @@ gateway 192.168.200.1
 ```
 ```
 systemctl restart networking
+```
+```
+useradd -u 1010 -m -s /bin/bash sshuser
+passwd sshuser
 ```
