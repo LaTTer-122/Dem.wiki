@@ -105,3 +105,11 @@ nano /etc/sysctl.conf
 nano /etc/nftables.conf
 ```
 ![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
+```
+systemctl restart nftables
+systemctl enable --now nftables
+```
+```
+Sysctl -p
+/etc/nftables.conf
+```
