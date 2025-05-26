@@ -54,3 +54,14 @@ apt update && apt install frr
 nano /etc/frr/daemons
 ```
 ![image](https://github.com/user-attachments/assets/8878f48b-693e-41e2-a8a8-d961c1d2682c)
+```
+systemctl restart frr
+```
+```
+vtysh
+```
+![image](https://github.com/user-attachments/assets/341b7e12-fa3b-426e-a430-7cd1318fee58)
+
+![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
+
+![image](https://github.com/user-attachments/assets/ac28924a-4969-430c-b924-b4041194275a)
