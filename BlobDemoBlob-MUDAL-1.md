@@ -344,4 +344,4 @@ nano /usr/share/dnsmasq/init-system-common
 ```
 systemctl restart dnsmasq
 ```
-ЗАпускаем HQ-Cli > Terminal > Su > 
+
