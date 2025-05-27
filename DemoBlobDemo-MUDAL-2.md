@@ -301,3 +301,167 @@ ssh-copy-id br-rtr.au-team.irpo
 проверяем
 
 ![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
+
+### MEDIA WIKI
+**BR-SRV**
+```
+apt install –y docker.io docker.compose
+systemctl enable --now docker.service
+nano ~/wiki.yml
+```
+### MEDIA-WIKI Boss1
+
+```
+version: '3'
+services:
+  MediaWiki:
+    container_name: wiki
+    image: mediawiki
+    restart: always
+    ports:
+      - 8080:80
+    links:
+      - database
+    volumes:
+      - images:/var/www/html/images
+      # - ./LocalSettings.php:/var/www/html/LocalSettings.php
+
+  database:
+    container_name: db
+    image: mariadb
+    restart: always
+    environment:
+      MYSQL_DATABASE: mediawiki
+      MYSQL_USER: wiki
+      MYSQL_PASSWORD: WikiP@ssw0rd
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - dbvolume:/var/lib/mariadb
+
+volumes:
+  images:
+  dbvolume:
+    external: true
+```
+```
+apt install -y mariadb-*
+docker volume create dbvolume
+docker-compose -f wiki.yml up -d 
+```
+Результат должен быть таким
+
+![изображение](https://github.com/user-attachments/assets/6fc7bea3-1449-45fe-a6a7-d22d3d26a048)
+
+**HQ-CLI**
+терминал >> su
+
+```
+nano /etc/hosts
+```
+```
+127.0.0.1        localhost.localdomain localhost
+::1     localhost6.localdomain localhost6
+192.198.200.2    mediawiki.au-team.irpo mediawiki
+192.198.200.2    wiki.au-team.irpo wiki
+192.198.200.2    moodle.au-team.irpo moodle
+```
+Открываем Fitefox, пишем эту ссылку:
+```
+http://mediawiki.au-team.irpo:8080/
+```
+
+![изображение](https://github.com/user-attachments/assets/d039af2a-274f-4fbd-aefd-10388b3d06fb)
+
+![изображение](https://github.com/user-attachments/assets/be0811ee-b944-4d06-bee6-653d95028ed7)
+
+![изображение](https://github.com/user-attachments/assets/2e268332-8d14-4f5a-bab3-14cbcf870db0)
+
+Вводим следующие данные. Пароль – WikiP@ssw0rd
+
+![изображение](https://github.com/user-attachments/assets/0a2c0e9a-54a8-47fd-8750-5de1cc86d603)
+
+![изображение](https://github.com/user-attachments/assets/d9d2c048-d03c-4863-b45e-16d1ca6e42da)
+
+Далее идет 1 страница, но разделенная на 2 скрина. Пароль – WikiP@ssw0rd . Ну и в конце жмем далее
+
+![изображение](https://github.com/user-attachments/assets/14d4a768-2b08-4a98-aab0-76c41cbe066e)
+
+![изображение](https://github.com/user-attachments/assets/4cedf820-6945-43f9-b161-7ef67d4ecbb8)
+
+Жмем далее
+
+![изображение](https://github.com/user-attachments/assets/1055ebe8-2e47-455f-a29d-0a44aa4f3ae2)
+
+![изображение](https://github.com/user-attachments/assets/92be90bd-130b-4b11-b93e-273012cb8870)
+
+Готово. А также качается файл
+
+![изображение](https://github.com/user-attachments/assets/91346b89-d679-40af-bd12-79f4e9e665e4)
+
+Чтобы посмотреть, куда он качается, заходим в загрузку Мазилы и жмем на папочку. Выйдет примерно это
+
+![изображение](https://github.com/user-attachments/assets/b43780b5-6644-42f1-8109-41a8ad560cbb)
+
+Временно обратно меняем порт на 22 и закаменчиваем наши настройки в 
+
+```
+/etc/openssh/sshd_config 
+```
+
+![изображение](https://github.com/user-attachments/assets/f2103323-4583-42f4-9bb2-ed769b39d39d)
+
+![изображение](https://github.com/user-attachments/assets/50ec267e-8a32-4afc-9b4c-c78a017dc167)
+
+```
+systemctl restart sshd
+```
+
+После переброса файла(следующий шаг), меняем в ssh все как было
+
+# BR-SRV
+Перекидываем файл с HQ-CLI на BR-SRV
+```
+scp administrator@hq-cli.au-team.irpo:/home/AU-TEAM.IRPO/administrator/Downloads/LocalSettings.php ./
+```
+Результат должен выглядеть так
+
+![изображение](https://github.com/user-attachments/assets/86d0a188-171c-445f-8869-7ccb68ba95d2)
+
+```
+nano ~/wiki.yml
+```
+Расскоменчиваем строку с LocalSettings.php
+
+![изображение](https://github.com/user-attachments/assets/f90e4eec-9c55-4016-a1eb-cfc2ceeace1c)
+
+Перезапускаем нашу вики
+
+```
+docker-compose -f wiki.yml stop
+docker-compose -f wiki.yml up -d 
+```
+Результат должен быть таким
+
+![изображение](https://github.com/user-attachments/assets/af867bf7-a7b5-4225-8360-ffbeed38b9fd)
+
+# HQ-CLI
+Заходим в Мозиле на следующий сайт
+```
+http://wiki.au-team.irpo:8080/
+```
+Жмакаем на войти
+
+![изображение](https://github.com/user-attachments/assets/6ba4510d-346b-4d1b-92a5-5dbf915fe479)
+
+Входим по данным:
+имя учетной записи – admin 
+пароль – WikiP@ssw0rd
+
+![изображение](https://github.com/user-attachments/assets/ac3d75d7-0f4e-4ddc-877e-910b0d80ad94)
+
+Успех ли?
+
+![изображение](https://github.com/user-attachments/assets/e943245c-3a49-43a7-8edc-3fa9a31db408)
+
+Если нет то 
+![изображение](https://github.com/user-attachments/assets/a532a889-9a84-4fad-b471-023daa158d3b)
