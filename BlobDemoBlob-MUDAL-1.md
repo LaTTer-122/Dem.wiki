@@ -34,17 +34,23 @@ systemctl restart networking
 ``` 
 nano /etc/sysctl.conf
 ```
+
 ![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
+
+```
+Sysctl -p
+```
 ```
 nano /etc/nftables.conf
 ```
+
 ![image](https://github.com/user-attachments/assets/b8973866-eb3e-40e7-9d9a-817ada955b6b)
+
 ```
 systemctl restart nftables
 systemctl enable --now nftables
 ```
 ```
-Sysctl -p
 /etc/nftables.conf
 ```
 ```
@@ -116,6 +122,9 @@ nano /etc/sysctl.conf
 ```
 ![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
 ```
+Sysctl -p
+```
+```
 nano /etc/nftables.conf
 ```
 ![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
@@ -124,7 +133,6 @@ systemctl restart nftables
 systemctl enable --now nftables
 ```
 ```
-Sysctl -p
 /etc/nftables.conf
 ```
 ```
@@ -181,9 +189,9 @@ apt install sudo
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 ```
-ip a
+ping 192.168.200.1
 ```
-![image](https://github.com/user-attachments/assets/640d0c51-aba6-4f18-bad1-747f164635ee)
+пинг проверит туннель и айпишник одновременно. не пингуется - все плохо
 
 ## BR-SRV
 ```
@@ -209,13 +217,14 @@ passwd sshuser
 apt install sudo
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
-
+```
+ping 192.168.100.1
+```
+Также для проверки туннеля
 
 ### HQ-SRV OPENSSH
 
-```
-apt install open ssh-server openssh-client
-```
+
 ```
 nano /etc/ssh/sshd_config
 ```
@@ -234,6 +243,13 @@ systemctl restart sshd
 
 Заходим в терминал >> su
 
+```
+timedatectl set-timezone Asia/Yekaterinburg
+```
+```
+hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
+```
+ОБЯЗАТЕЛЬНО СТОПАЕМ И ПЕРЕЗАПУСКАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
 
 ```
 nano /etc/openssh/sshd_config
@@ -259,9 +275,7 @@ systemctl restart sshd
 
 ![image](https://github.com/user-attachments/assets/42c11a50-378e-48f7-8a8c-7645d186bfe4)
 
-```
-hostnamectl set-hostname hq-cli.au-team.irpo
-```
+
 ### HQ-RTR ISC-DHCP
 
 ```
@@ -278,7 +292,7 @@ nano /etc/dhcp/dhcpd.conf
 ```
 subnet 192.168.10.0 netmask 255.255.255.240 {
         range 192.168.10.2 192.168.10.2;
-        option routers 192.168.10.2;
+        option routers 192.168.10.1;
         option domain-name-servers 192.168.100.2;
         server-name "au-team";
         option domain-name "au-team.irpo";
@@ -311,7 +325,7 @@ host-record=hq-srv.au-team.irpo,192.168.100.2
 host-record=hq-cli.au-team.irpo,192.168.10.2
 
 host-record=br-rtr.au-team.irpo,192.168.200.1
-host-record=hq-srv.au-team.irpo,192.168.200.2
+host-record=br-srv.au-team.irpo,192.168.200.2
 
 cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
 cname=moodle.au-team.irpo,hq-rtr.au-team.irpo
@@ -331,6 +345,3 @@ nano /usr/share/dnsmasq/init-system-common
 systemctl restart dnsmasq
 ```
 ЗАпускаем HQ-Cli > Terminal > Su > 
-```
-timedatectl set-timezone Asia/Yekaterinburg
-```
