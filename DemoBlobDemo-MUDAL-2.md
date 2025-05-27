@@ -238,3 +238,66 @@ systemctl restart chronyd
 apt-get install -y chrony
 nano /etc/chrony.conf
 ```
+![изображение](https://github.com/user-attachments/assets/4e9a94b1-5baf-4b8e-a2dc-d05639beadbf)
+
+```
+systemct restart chronyd
+```
+
+### HQ-RTR 
+
+Можно проверить работоспособность chrony командой chronyc clients. (хз почему br-rtr определяется как адрес туннеля)
+
+![изображение](https://github.com/user-attachments/assets/333b1693-1709-4445-8ce2-7ebb3d6e327f)
+
+### Настройка SSH для возможности вставлять команды с HQ-CLI
+
+**BR-SRV**
+
+```
+nano /etc/ssh/sshd_config
+```
+
+![изображение](https://github.com/user-attachments/assets/e07ea33e-5200-49af-838b-8eb176cc7eda)
+
+```
+systemctl restart sshd
+```
+Подобным образом можно поменять конфиг на HQ-SRV и тоже можно будет заходить и на нее.
+**НО не забываем поменять все обратно перед настройкой Ansible и когда будешь заканчивать все демо.**
+
+**HQ-CLI**
+Пароли от всех машин -- toor
+По этой команде можно заходить на машины BR-SRV и HQ-SRV
+
+![изображение](https://github.com/user-attachments/assets/cdd0a15b-9e97-4c92-b9b5-2a6c9a2aba86)
+
+На HQ-RTR и BR-RTR ничего не надо менять и всегда можно заходить по команде ниже
+
+![изображение](https://github.com/user-attachments/assets/99c0529c-b3e4-4863-9f93-a30ee047fee4)
+
+### ANSIBLE
+**BR-SRV**
+```
+apt install -y ansible
+mkdir -p /etc/ansible
+nano /etc/ansible/hosts
+```
+```
+[hq]
+HQ-SRV ansible_host=sshuser@hq-srv.au-team.irpo ansible_port=2024
+HQ-CLI ansible_host=sshuser@hq-cli.au-team.irpo ansible_port=2024
+HQ-RTR ansible_host=hq-rtr.au-team.irpo
+
+[br]
+BR-RTR ansible_host=br-rtr.au-team.irpo
+
+ssh-keygen -t rsa -b 2048
+ssh-copy-id hq-rtr.au-team.irpo
+ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo
+ssh-copy-id -p 2024 sshuser@hq-cli.au-team.irpo
+ssh-copy-id br-rtr.au-team.irpo
+```
+проверяем
+
+![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
