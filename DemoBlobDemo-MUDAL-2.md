@@ -109,7 +109,10 @@ CREATE GROUP
 
 
 ```
-ЕСЛИ НЕ ПОСТАВИЛОСЬ В SDA
+#
+Эта команда вписывается когда все диски летят. А они летят, если:
+a) ты не правильно настроил рэйд
+b) ты ребутнул машину после даже правильной установки и настройки рэйда
 ===========
 sudo update-initramfs -u
 ```
@@ -119,6 +122,119 @@ sudo update-initramfs -u
 ```
 apt update && apt install mdadm
 ```
+Следующая строка меняется в соответствии от того, как встали диски. То есть, если они встали, как на скриншоте выше, то она выглядит так:
 ```
 mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
+```
+Далее проверяем командой
+```
+lsblk
+```
+![изображение](https://github.com/user-attachments/assets/3664db87-4cd2-4cf1-87d4-8128d0f8942e)
+
+Проверяем статус RAID-массива
+```
+cat /proc/mdstat
+```
+![изображение](https://github.com/user-attachments/assets/2b1ea129-8747-4f0c-af95-c884b198f62e)
+
+Сохраняем конфигурацию массива в файл /etc/mdadm.conf
+```
+mdadm --detail --scan | tea -a /etc/mdadm.conf
+```
+Создайте раздел и отформатируйте его в ext4
+```
+Mkfs.ext4 /dev/md0
+```
+Создайте точку монтирования и настройте автоматическое монтирование в /etc/fstab
+```
+mkdir -p /raid5
+echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab
+```
+Монтируем файловую систему
+```
+mount -a
+```
+Если предупреждает о daemon-reload, пишем следующее
+```
+systemctl daemon-reload
+mount -a 
+```
+
+### NEED-FOR-SPEED-server На HQ-srv
+
+```
+apt install -y nfs-kernel-server
+mkdir –p /raid5/nfs
+chmod 777 /raid5/nfs/
+nano /etc/exports
+```
+
+![изображение](https://github.com/user-attachments/assets/aa8401a0-c3c6-46a6-b8b6-bd62a5084791)
+
+Применяем изменения в конфигурации NFS
+```
+exportfs -ra
+systemctl restart nfs-kernel-server
+```
+На этом настройка RAID на HQ-SRV завершена. Теперь необходимо знать следующее
+### НЕЛЬЗЯ ПЕРЕЗАГРУЖАТЬ HQ-SRV
+При его перезагрузке или неправильной настройке RAID, диски ломаются и вместо md0 появляется md127. Если это произошло, вот команда, которая все фиксит
+```
+update-initramfs –u
+```
+
+### Настройка автомонтирования на HQ-CLI
+
+Переходим в терминал >> su
+```
+mkdir -p /mnt/nfs
+nano /etc/fstab
+```
+![изображение](https://github.com/user-attachments/assets/7886c228-a5b8-4617-a0bf-2db3569b46d0)
+
+```
+mount -a 
+```
+Lets check
+
+![изображение](https://github.com/user-attachments/assets/74cf6094-6760-45ff-9626-62971bf21577)
+
+### ЧМОНЯ! (chrony) HQ-RTR
+
+![изображение](https://github.com/user-attachments/assets/8c454962-94a7-4aba-afae-d199c28e90f7)
+
+```
+apt install -y chrony
+nano /etc/chrony/chrony.conf
+```
+
+![изображение](https://github.com/user-attachments/assets/3c87d202-7e57-435f-adc7-eb60640b9fde)
+
+```
+systemctl enable --now chrony 
+systemctl restart chronyd
+```
+
+### ЧМОНЯ-2 HQ-SRV BR-SRV BR-RTR
+
+![изображение](https://github.com/user-attachments/assets/aa01ca94-dc18-44e2-bd6c-766d6f616fae)
+
+```
+apt install -y chrony
+nano /etc/chrony/chrony.conf
+```
+![изображение](https://github.com/user-attachments/assets/8f04d9d8-b0d4-4121-8165-f7006dd36d12)
+
+```
+systemctl enable --now chrony 
+systemctl restart chronyd
+```
+### HQ-CLI
+
+Переходим в терминал >> su
+
+```
+apt-get install -y chrony
+nano /etc/chrony.conf
 ```
