@@ -753,3 +753,4 @@ apt-get install -y yandex-browser-stable
 
 Готово! 2й Модуль Пройден фееричным установкой говна в виде Установки Яндекса!
 
+![изображение](https://github.com/user-attachments/assets/7f9970d9-cd14-46bd-afb1-befa1be64688)
