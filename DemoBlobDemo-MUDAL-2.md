@@ -502,3 +502,178 @@ nano /etc/nftables.conf
 ```
 systemctl restart nftables
 ```
+
+### APACHE-EBACHE
+## HQ-SRV
+```
+apt update && apt install -y apache*
+```
+```
+apt install -y php php8.2 php-curl php-zip php-xml libapache2-mod-php php-mysql php-mbstring php-gd php-intl php-soap
+```
+```
+apt install -y mariadb-* -y
+```
+Далее необходимо поменять 1000 на 5000 в php.ini . Поскольку, если сделать это позже, то ничего не запуститься.
+```
+nano /etc/php/8.2/apache2/php.ini
+```
+Долго листаем вниз, ищем слова Muscellaneous и Resource Limits в рамочках. И раскоменчиваем и меняем строку max_input_vars = 1000 на max_input_vars = 5000 
+Либо в файле жмакаем ctrl+q и пишем max_input_vars = 1000 и умный nano сам все находит.
+
+![изображение](https://github.com/user-attachments/assets/15892a9f-7d99-49e6-8453-f1845e1a54b9)
+
+Выходим и сохраняемся из файла
+
+```
+systemctl restart apache2
+```
+Добавляем в автозагрузку проги:
+```
+systemctl enable --now mariadb
+```
+```
+systemctl enable --now apache2
+```
+Создаем Базу данных: (если ошибетесь хоть где-то в sql, можно сразу же ливать с экзамена) (СОСАТ)
+```
+mysql
+```
+```
+> CREATE DATABASE moodledb DEFAULT CHARACTER SET utf8 COLLATE utf8_unicode_ci;
+```
+```
+> CREATE USER 'moodle'@'localhost' IDENTIFIED BY 'P@ssw0rd';
+```
+```
+> GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,CREATE TEMPORARY TABLES,DROP,INDEX,ALTER ON moodle.* TO 'moodle'@'localhost';
+```
+```
+> EXIT;
+```
+Устанавливаем Git:
+```
+apt install -y git
+```
+```
+git clone git://git.moodle.org/moodle.git
+```
+```
+cd moodle
+```
+```
+git branch –a
+```
+
+![изображение](https://github.com/user-attachments/assets/7bf47c08-9387-45da-9c73-8d1047106c9f)
+
+```
+git branch --track MOODLE_403_STABLE origin/MOODLE_403_STABLE`
+```
+Проверяем эту хрень
+```
+git checkout MOODLE_403_STABLE
+```
+
+![изображение](https://github.com/user-attachments/assets/8d49a7e9-73fb-4c67-9b46-7a1f49507f89)
+
+Дальше много командочек, в которых легко ошибиться (Если ошиблись ливайте с экза)
+```
+cd ..
+```
+```
+cp -R moodle /var/www/html/
+```
+```
+mkdir /var/moodledata
+```
+```
+chown -R www-data /var/moodledata
+```
+```
+chmod -R 777 /var/moodledata
+```
+```
+chmod -R 0755 /var/www/html/moodle
+```
+```
+chown -R www-data:www-data /var/www/html/moodle
+```
+Пишем конфигурационный файл apach’а 
+```
+nano /etc/apache2/sites-available/moodle.conf
+```
+```
+<VirtualHost *:80>
+        ServerName au-team.irpo
+        ServerAlias moodle.au-team.irpo
+        DocumentRoot /var/www/html/moodle
+        <Directory "/var/www/html/moodle">
+                AllowOverride All
+                Options -Indexes +FollowSymLinks
+        </Directory>
+</VirtualHost>
+```
+(вот бл. если бы не нашли ошибку в коде то был бы пздц)
+
+![изображение](https://github.com/user-attachments/assets/7a5bcceb-8d61-436e-9eaf-a5fe85f43998)
+
+Далее создаем символьную ссылку (НЕ зигольную символику)
+```
+ln -s /etc/apache2/sites-available/moodle.conf /etc/apache2/sites-enabled/
+```
+
+Проверяем 
+```
+apachectl configtest
+```
+
+![изображение](https://github.com/user-attachments/assets/6d152285-21fb-42a0-8210-19ffffebbc75)
+
+## HQ-CLI(cker)
+Заходим по ссылке
+```
+http://moodle.au-team.irpo/moodle
+```
+Выбираем язык
+
+![изображение](https://github.com/user-attachments/assets/12151f58-260d-44fa-9c7a-5cf012f75525)
+
+Заполняем таким образом
+
+![изображение](https://github.com/user-attachments/assets/4b1001c8-6f0d-44e0-82e7-80beb3642d9c)
+
+Родная (Хто?)
+
+![изображение](https://github.com/user-attachments/assets/176b7935-6379-4abe-8816-be76b25358fb)
+
+Заполняем так
+
+![изображение](https://github.com/user-attachments/assets/803f6037-f77c-47c5-84d2-c46be4b20757)
+
+Продолжаем
+
+![изображение](https://github.com/user-attachments/assets/61c0ed33-08cd-4e1d-8bfe-9ea4137ffb70)
+
+Все хорошо, продолжаем
+
+![изображение](https://github.com/user-attachments/assets/4fed210b-fa03-4b06-b74e-79ca6a81ec73)
+
+После этого идет довольно долгая установка. По итогу, жмем продолжить
+
+![изображение](https://github.com/user-attachments/assets/b2009acf-2cdb-483a-89e5-1b13a11a06f9)
+
+В конце нужно обновить информацию в профиле. Снизу одна страница разделена на 2 скриншота.
+
+![изображение](https://github.com/user-attachments/assets/fc5a3c56-5607-4be1-b31c-b40856a71c95)
+
+![изображение](https://github.com/user-attachments/assets/52ce8b5a-c86a-49b3-8351-8fa64ddc7597)
+
+Далее настраиваем главную страницу, также одну страницу разделил на 2 скриншота. И жмакаем сохранить изменения
+
+![изображение](https://github.com/user-attachments/assets/b6c3b1e1-1dab-485f-8e9e-b418e47124bb)
+
+![изображение](https://github.com/user-attachments/assets/a00b1c9e-f764-4e2a-ba06-452be643e50f)
+
+APACHE_EBACHE HOTOVO EbACH!
+
