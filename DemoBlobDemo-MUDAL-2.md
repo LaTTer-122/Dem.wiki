@@ -677,3 +677,79 @@ http://moodle.au-team.irpo/moodle
 
 APACHE_EBACHE HOTOVO EbACH!
 
+### NGINX (Боже кто это придумал название? ассоциация только c GINGER с перепутанными 1й и 3й буквами)
+## HQ-RTR
+```
+apt install nginx -y
+```
+Запускаем и активируем nginx
+
+```
+systemctl start nginx
+systemctl enable nginx
+```
+Создаем и заполняем конфиh
+```
+nano /etc/nginx/sites-available/reverse-proxy.conf
+```
+```
+#proxy moodle.au-team.irpo
+server {
+        listen 80;
+        server_name moodle.au-team.irpo;
+
+        location / {
+                proxy_pass http://moodle.au-team.irpo;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwrded-for $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+        }
+}
+#proxy wiki.au-team.irpo
+server {
+        listen 8080;
+        server_name wiki.au-team.irpo;
+
+        location / {
+                proxy_pass http://wiki.au-team.irpo;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwrded-for $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+        }
+}
+```
+
+![изображение](https://github.com/user-attachments/assets/fc781cea-f4cf-4b4b-8be0-b9daa9735273)
+
+LT(Башое спасиба напарник что написал все эти конфиги)
+Опять символьная ссылка
+```
+ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/
+```
+Проверяем 
+```
+nginx -t
+```
+
+![изображение](https://github.com/user-attachments/assets/4d8b3383-150a-43d2-b96d-a317dfccfae5)
+
+Перезагружаем nginx для применения изменений
+```
+systemctl reload nginx
+```
+
+### Яндекс браузер
+LT (Я вот реально не понимаю зачем устанавливать это говнище, когда есть хз, опера, или УЖЕ установленная Mozilla)
+
+![изображение](https://github.com/user-attachments/assets/f7db39eb-06f1-4f88-922d-b9389c496704)
+
+## HQ-CLI
+Терминал >> su
+apt-get install -y yandex-browser-stable
+
+![изображение](https://github.com/user-attachments/assets/ad93f6e0-fbc8-405a-ab4f-0097d7b7d42d)
+
+Готово! 2й Модуль Пройден фееричным установкой говна в виде Установки Яндекса!
+
