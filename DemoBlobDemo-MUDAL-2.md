@@ -465,3 +465,40 @@ http://wiki.au-team.irpo:8080/
 
 Если нет то 
 ![изображение](https://github.com/user-attachments/assets/a532a889-9a84-4fad-b471-023daa158d3b)
+
+
+### Меняем NFT(ables)
+## BR-rtr NFT
+```
+nano /etc/nftables.conf
+```
+```
+chain prerouting {
+                type nat hook prerouting priority filter; policy accept
+                ip daddr 172.16.5.2 tcp dport 2024 dnat ip to 192.168.200.2:2024
+                ip daddr 172.16.5.2 tcp dport 80 dnat ip to 192.168.200.2:8080
+        }
+```
+
+![изображение](https://github.com/user-attachments/assets/0eea0cba-1b74-4152-a681-222752ca732f)
+
+```
+systemctl restart nftables
+```
+
+## HQ-RTR NFT
+```
+nano /etc/nftables.conf
+```
+```
+    chain prerouting {
+                type nat hook prerouting priority filter; policy accept
+                ip daddr 172.16.4.1 tcp dport 2024 dnat ip to 192.168.100.2:2024
+        }
+```
+
+![изображение](https://github.com/user-attachments/assets/5df80701-dbeb-4f3f-8bd4-9def362042c0)
+
+```
+systemctl restart nftables
+```
