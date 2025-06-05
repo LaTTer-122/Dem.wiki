@@ -244,6 +244,34 @@ systemct restart chronyd
 
 ![изображение](https://github.com/user-attachments/assets/333b1693-1709-4445-8ce2-7ebb3d6e327f)
 
+
+### ANSIBLE
+**BR-SRV**
+```
+apt install -y ansible
+mkdir -p /etc/ansible
+nano /etc/ansible/hosts
+```
+```
+[hq]
+HQ-SRV ansible_host=sshuser@hq-srv.au-team.irpo ansible_port=2024
+HQ-CLI ansible_host=sshuser@hq-cli.au-team.irpo ansible_port=2024
+HQ-RTR ansible_host=hq-rtr.au-team.irpo
+
+[br]
+BR-RTR ansible_host=br-rtr.au-team.irpo
+```
+```
+ssh-keygen -t rsa -b 2048
+ssh-copy-id hq-rtr.au-team.irpo                                                  // пароль toor
+ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo                                  // пароль P@ssw0rd
+ssh-copy-id -p 2024 sshuser@hq-cli.au-team.irpo                                  // пароль P@ssw0rd  
+ssh-copy-id br-rtr.au-team.irpo                                                  // пароль toor
+```
+проверяем
+
+![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
+
 ### Настройка SSH для возможности вставлять команды с HQ-CLI
 
 **BR-SRV**
@@ -269,32 +297,6 @@ systemctl restart sshd
 На HQ-RTR и BR-RTR ничего не надо менять и всегда можно заходить по команде ниже
 
 ![изображение](https://github.com/user-attachments/assets/99c0529c-b3e4-4863-9f93-a30ee047fee4)
-
-### ANSIBLE
-**BR-SRV**
-```
-apt install -y ansible
-mkdir -p /etc/ansible
-nano /etc/ansible/hosts
-```
-```
-[hq]
-HQ-SRV ansible_host=sshuser@hq-srv.au-team.irpo ansible_port=2024
-HQ-CLI ansible_host=sshuser@hq-cli.au-team.irpo ansible_port=2024
-HQ-RTR ansible_host=hq-rtr.au-team.irpo
-
-[br]
-BR-RTR ansible_host=br-rtr.au-team.irpo
-
-ssh-keygen -t rsa -b 2048
-ssh-copy-id hq-rtr.au-team.irpo
-ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo
-ssh-copy-id -p 2024 sshuser@hq-cli.au-team.irpo
-ssh-copy-id br-rtr.au-team.irpo
-```
-проверяем
-
-![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
 
 ### MEDIA WIKI
 **BR-SRV**
@@ -337,6 +339,10 @@ volumes:
   dbvolume:
     external: true
 ```
+
+![изображение](https://github.com/user-attachments/assets/01912d11-0654-4c25-b51a-dd46840a0201)
+
+
 ```
 apt install -y mariadb-*
 docker volume create dbvolume
@@ -355,10 +361,14 @@ nano /etc/hosts
 ```
 127.0.0.1        localhost.localdomain localhost
 ::1     localhost6.localdomain localhost6
-192.198.200.2    mediawiki.au-team.irpo mediawiki
-192.198.200.2    wiki.au-team.irpo wiki
-192.198.200.2    moodle.au-team.irpo moodle
+192.168.200.2    mediawiki.au-team.irpo mediawiki
+192.168.200.2    wiki.au-team.irpo wiki
+192.168.100.2    moodle.au-team.irpo moodle
 ```
+
+![изображение](https://github.com/user-attachments/assets/1c85a850-83b5-4482-a78f-1fc71ebc4af5)
+
+
 Открываем Fitefox, пишем эту ссылку:
 ```
 http://mediawiki.au-team.irpo:8080/
