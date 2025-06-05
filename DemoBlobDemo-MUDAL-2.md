@@ -758,3 +758,49 @@ apt-get install -y yandex-browser-stable
 Готово! 2й Модуль Пройден фееричным установкой говна в виде Установки Яндекса!
 
 ![изображение](https://github.com/user-attachments/assets/7f9970d9-cd14-46bd-afb1-befa1be64688)
+
+
+ЕСЛИ ты прошел 2й модуль, то во-первых, я пздц тебе завидую, а во-вторых сделай такие правки чтобы был более правильный прохрюк
+
+### (с)Правки(V durku)
+## HQ-SRV, BR-SRV 
+```
+nano /etc/ssh/sshd_config
+```
+Меняем все в конфиге, как должно быть 
+
+![изображение](https://github.com/user-attachments/assets/13d3c64f-6eaf-4b5c-9a73-cc88ff46124a)
+
+![изображение](https://github.com/user-attachments/assets/345c7259-ae13-4d62-b13c-974d050f774a)
+
+```
+systemctl restart sshd
+```
+## HQ-CLI
+Терминал >> su
+```
+nano /etc/openssh/sshd_config
+```
+
+![изображение](https://github.com/user-attachments/assets/2664c8d4-7986-4a93-9873-531f9527d161)
+
+![изображение](https://github.com/user-attachments/assets/28393299-6590-45b4-ac9b-d7807a8f5ceb)
+
+```
+systemctl restart sshd
+```
+
+## BR-SRV
+Ну и проверяем весь ssh с помощь ansible
+```
+ansible all -m ping
+```
+После такого ТЫК должно быть все так
+
+![изображение](https://github.com/user-attachments/assets/c1c3ea67-658f-4317-a0b9-98e6f6e41509)
+
+Если что-то не зеленое, на тех машинах где красное проверяем конфиг ssh, а также конфиг ansible на br-srv и получили ли машины ключи
+
+Теперь точно все, Спасибо Сан-Саныч за сегодняшний день, потраченного времени конечно, жаль..
+
+![изображение](https://github.com/user-attachments/assets/491fdfbe-502d-4cfc-bd21-63a888d2c017)
