@@ -4,9 +4,9 @@ apt update && apt install samba* krb5* winbind smbclient
 ```
 Во время установки будут синие экраны, ввести нужно следующее
 
-![image](https://github.com/user-attachments/assets/0dbf5e75-dcb4-4f44-8daf-1cead3394434)
+![изображение](https://github.com/user-attachments/assets/69eb5489-0d39-4ec2-b848-855d4359adb8)
 
-![image](https://github.com/user-attachments/assets/53a45259-96f7-4850-8c9c-2b28e2ee193c)
+![изображение](https://github.com/user-attachments/assets/1eb5670b-6c99-4653-93d6-831f373f4a9e)
 
 Скипаем Enter'om
 
@@ -23,7 +23,7 @@ mkdir -p /var/lib/samba/sysvol
 ```
 samba-tool domain provision
 ```
-![image](https://github.com/user-attachments/assets/347f61ff-6b9e-4ba9-899c-e93782c003d8)
+![изображение](https://github.com/user-attachments/assets/3d6420a1-e995-45a6-be00-a299f45510a2)
 
 Стопается - REBOOT MACHINE, 
 ```
@@ -75,6 +75,13 @@ apt-get install -y admc
 ```
 admc
 ```
+Если admc долго не может запуститься(не выдает ошибок, но не запускается), то внесите изменения в файл /etc/krb5.conf
+```
+nano /etc/krb5.conf
+```
+
+![изображение](https://github.com/user-attachments/assets/093b855f-4b1a-43f9-9cf2-ffda65bd79e7)
+
 CREATE 5 USERS
 
 ![image](https://github.com/user-attachments/assets/0d65b513-1f9d-460d-b5d2-829aed0b5c31)
@@ -107,17 +114,6 @@ CREATE GROUP
 
 ![image](https://github.com/user-attachments/assets/53572307-15b8-46d9-8854-9ebe699a3441)
 
-
-```
-#
-Эта команда вписывается когда все диски летят. А они летят, если:
-a) ты не правильно настроил рэйд
-b) ты ребутнул машину после даже правильной установки и настройки рэйда
-===========
-sudo update-initramfs -u
-```
-
-### MDADM
 
 ```
 apt update && apt install mdadm
@@ -160,8 +156,6 @@ mount -a
 systemctl daemon-reload
 mount -a 
 ```
-
-### NEED-FOR-SPEED-server На HQ-srv
 
 ```
 apt install -y nfs-kernel-server
