@@ -427,5 +427,91 @@ apt install -y sudo
 BR-RTR
 apt install -y sudo
 ```
+## BR-SRV
+Создаем каталог:
+```
+mkdir /etc/ansible/NETWORK_INFO
+```
+Далее заходим в сам пустой конфиг /etc/ansible/backup.yml:
+```
+nano /etc/ansible/backup.yml
+```
 
+![изображение](https://github.com/user-attachments/assets/69594a23-6348-4ec0-853b-0535e060ad42)
+
+![изображение](https://github.com/user-attachments/assets/696495f7-d30d-4213-b0cd-be6b7e4ab4bf)
+
+```
+---
+- name: Backup your router configuration HQ-RTR and BR-RTR
+  hosts:
+  - HQ-RTR
+  - BR-RTR
+  gather_facts: no
+  tasks:
+    - name: Create local folder backup
+      ansible.builtin.file:
+        path: "/etc/ansible/NETWORK_INFO/{{ inventory_hostname }}/{{ item }}"
+        state: directory
+      loop:
+        - "frr"
+      delegate_to: localhost
+    - name: Copy configuration FRR
+      ansible.builtin.fetch:
+        src: "/etc/frr/{{ item }}"
+        dest: "/etc/ansible/NETWORK_INFO/{{ inventory_hostname }}/frr/"
+        flat: yes
+      loop:
+        - "daemons"
+        - "frr.conf"
+        - "frr.conf.sav"
+        - "vtysh.conf"
+      become: yes
+    - name: Copy saved rules iptables
+      ansible.builtin.fetch:
+        src: /etc/iptablesRules
+        dest: /etc/ansible/NETWORK_INFO/{{ inventory_hostname }}/iptablesRules
+        flat: yes
+      become: yes
+    - name: Copy configuration network interfaces
+      ansible.builtin.fetch:
+        src: /etc/network/interfaces
+        dest: /etc/ansible/NETWORK_INFO/{{ inventory_hostname }}/interfaces
+        flat: yes
+      become: yes
+```
+
+![изображение](https://github.com/user-attachments/assets/d715fd78-be4b-4862-96d6-c8dbfa4b72d8)
+
+Проверяем:
+```
+ansible-playbook /etc/ansible/backup.yml
+```
+Результат должен быть примерно таким:
+
+![изображение](https://github.com/user-attachments/assets/258b99be-6154-4a2e-b907-1ae9211cacf8)
+
+Проверяем наличие созданных отчетов:
+```
+ls -la /etc/ansible/NETWORK_INFO
+ls -la /etc/ansible/NETWORK_INFO/HQ-RTR
+ls -la /etc/ansible/NETWORK_INFO/BR-RTR
+```
+Должно выйти что-то подобное
+
+![изображение](https://github.com/user-attachments/assets/1971c904-4d39-428b-8911-e60493f834ce)
+
+И наконец проверяем, что именно скопировалось:
+
+```
+cat /etc/ansible/NETWORK_INFO/HQ-RTR/interfaces
+cat /etc/ansible/NETWORK_INFO/HQ-RTR/iptablesRules
+cat /etc/ansible/NETWORK_INFO/BR-RTR/interfaces
+cat /etc/ansible/NETWORK_INFO/BR-RTR/iptablesRules
+```
+Результаты должны быть подобными:
+
+![изображение](https://github.com/user-attachments/assets/f1770d75-3dd1-4686-a98e-7dc57151f1c5)
+
+![изображение](https://github.com/user-attachments/assets/2517001b-3283-4044-bae5-a4f697eb97bc)
 
