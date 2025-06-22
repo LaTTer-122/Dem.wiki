@@ -31,6 +31,7 @@ iface tun0 inet tunnel
 ```
 systemctl restart networking
 ```
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 ``` 
 nano /etc/sysctl.conf
 ```
@@ -88,6 +89,8 @@ vtysh
 systemctl restart frr
 systemctl enable --now frr
 ```
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+
 ## BR-RTR
 ```
 hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
@@ -117,6 +120,7 @@ iface tun0 inet tunnel
 ```
 systemctl restart networking
 ```
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 ```
 nano /etc/sysctl.conf
 ```
@@ -162,6 +166,7 @@ echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 systemctl restart frr
 systemctl enable --now frr
 ```
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 ## HQ-SRV
 
@@ -301,6 +306,7 @@ subnet 192.168.10.0 netmask 255.255.255.240 {
 ```
 systemctl restart isc-dhcp-server.service
 ```
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 ### HQ-SRV DNSMASQ
 
@@ -344,4 +350,12 @@ nano /usr/share/dnsmasq/init-system-common
 ```
 systemctl restart dnsmasq
 ```
+На ВСЕХ устройствах нужно в ресолве поставить айпишник нашего dns-сервера:
+HQ-RTR, BR-RTR, HQ-SRV, BR-SRV, HQ-CLI
+```
+nano /etc/resolv.conf
+```
+
+![изображение](https://github.com/user-attachments/assets/a588e9b6-426d-4bf5-838f-ed5d67cb6e98)
+
 
