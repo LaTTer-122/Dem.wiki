@@ -151,6 +151,7 @@ echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab
 ```
 mount -a
 ```
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 Если предупреждает о daemon-reload, пишем следующее
 ```
 systemctl daemon-reload
@@ -193,6 +194,8 @@ mount -a
 Lets check
 
 ![изображение](https://github.com/user-attachments/assets/74cf6094-6760-45ff-9626-62971bf21577)
+
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 ### ЧМОНЯ! (chrony) HQ-RTR
 
@@ -622,6 +625,7 @@ nano /etc/apache2/sites-available/moodle.conf
 
 ![изображение](https://github.com/user-attachments/assets/7a5bcceb-8d61-436e-9eaf-a5fe85f43998)
 
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!  
 Далее создаем символьную ссылку (НЕ зигольную символику)
 ```
 ln -s /etc/apache2/sites-available/moodle.conf /etc/apache2/sites-enabled/
@@ -655,6 +659,7 @@ http://moodle.au-team.irpo/moodle
 
 ![изображение](https://github.com/user-attachments/assets/803f6037-f77c-47c5-84d2-c46be4b20757)
 
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!  
 Продолжаем
 
 ![изображение](https://github.com/user-attachments/assets/61c0ed33-08cd-4e1d-8bfe-9ea4137ffb70)
@@ -668,6 +673,8 @@ http://moodle.au-team.irpo/moodle
 ![изображение](https://github.com/user-attachments/assets/b2009acf-2cdb-483a-89e5-1b13a11a06f9)
 
 В конце нужно обновить информацию в профиле. Снизу одна страница разделена на 2 скриншота.
+
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 ![изображение](https://github.com/user-attachments/assets/fc5a3c56-5607-4be1-b31c-b40856a71c95)
 
@@ -756,6 +763,7 @@ apt-get install -y yandex-browser-stable
 ![изображение](https://github.com/user-attachments/assets/ad93f6e0-fbc8-405a-ab4f-0097d7b7d42d)
 
 Готово! 2й Модуль Пройден фееричным установкой говна в виде Установки Яндекса!
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 ![изображение](https://github.com/user-attachments/assets/7f9970d9-cd14-46bd-afb1-befa1be64688)
 
