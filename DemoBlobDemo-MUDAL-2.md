@@ -1,4 +1,4 @@
-### BR-SRV SAMBU
+### 1. BR-SRV SAMBU
 ```
 apt update && apt install samba* krb5* winbind smbclient
 ```
@@ -100,7 +100,7 @@ CREATE GROUP
 
 ![image](https://github.com/user-attachments/assets/0ce9d851-8663-40a4-944e-67369a703017)
 
-## HQ-SRV RAID_NOSHADOW LEGENDS 
+## 2. HQ-SRV RAID_NOSHADOW LEGENDS 
 
 Добавляем 3 диска scsi по 1 ГБ.
 
@@ -197,7 +197,7 @@ Lets check
 
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
-### ЧМОНЯ! (chrony) HQ-RTR
+### 3. ЧМОНЯ! (chrony) HQ-RTR
 
 ![изображение](https://github.com/user-attachments/assets/8c454962-94a7-4aba-afae-d199c28e90f7)
 
@@ -248,7 +248,7 @@ systemct restart chronyd
 ![изображение](https://github.com/user-attachments/assets/333b1693-1709-4445-8ce2-7ebb3d6e327f)
 
 
-### ANSIBLE
+### 4. ANSIBLE
 **BR-SRV**
 ```
 apt install -y ansible
@@ -301,7 +301,7 @@ systemctl restart sshd
 
 ![изображение](https://github.com/user-attachments/assets/99c0529c-b3e4-4863-9f93-a30ee047fee4)
 
-### MEDIA WIKI
+### 5. MEDIA WIKI
 **BR-SRV**
 ```
 apt install –y docker.io docker.compose
@@ -474,7 +474,7 @@ http://wiki.au-team.irpo:8080/
 ![изображение](https://github.com/user-attachments/assets/a532a889-9a84-4fad-b471-023daa158d3b)
 
 
-### Меняем NFT(ables)
+### 6. Меняем NFT(ables)
 ## BR-rtr NFT
 ```
 nano /etc/nftables.conf
@@ -510,7 +510,7 @@ nano /etc/nftables.conf
 systemctl restart nftables
 ```
 
-### APACHE-EBACHE
+### 7. APACHE-EBACHE
 
 ![изображение](https://github.com/user-attachments/assets/1ce9cd7c-5597-4945-889e-bc1a97b55e32)
 
@@ -702,7 +702,7 @@ http://moodle.au-team.irpo/moodle
 
 APACHE_EBACHE HOTOVO EbACH!
 
-### NGINX (Боже кто это придумал название? ассоциация только c GINGER с перепутанными 1й и 3й буквами)
+### 8. NGINX (Боже кто это придумал название? ассоциация только c GINGER с перепутанными 1й и 3й буквами)
 ## HQ-RTR
 ```
 apt install nginx -y
@@ -765,7 +765,7 @@ nginx -t
 systemctl reload nginx
 ```
 
-### Яндекс браузер
+### 9. Яндекс браузер
 LT (Я вот реально не понимаю зачем устанавливать это говнище, когда есть хз, опера, или УЖЕ установленная Mozilla)
 
 ![изображение](https://github.com/user-attachments/assets/f7db39eb-06f1-4f88-922d-b9389c496704)
