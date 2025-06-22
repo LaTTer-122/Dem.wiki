@@ -381,6 +381,12 @@ ansible all -m ping
 ```
 mkdir /etc/ansible/PC_INFO
 ```
+```
+apt install dos2unix -y
+cd /etc/ansible
+curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/inventory.yml
+dos2unix /etc/ansible/inventory.yml
+```
 Далее заходим в пустой конфиг для инвертаризации, который нужно заполнить:
 nano /etc/ansible/inventory.yml
 
@@ -441,6 +447,13 @@ apt install -y sudo
 Создаем каталог:
 ```
 mkdir /etc/ansible/NETWORK_INFO
+```
+```
+apt install dos2unix -y
+cd /etc/ansible
+curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/backup.yml
+dos2unix /etc/ansible/backup.yml
+И проверяем конфиг
 ```
 Далее заходим в сам пустой конфиг /etc/ansible/backup.yml:
 ```
