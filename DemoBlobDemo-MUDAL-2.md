@@ -1,4 +1,7 @@
 ### 1. BR-SRV SAMBU
+
+!!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
+
 ```
 apt update && apt install samba* krb5* winbind smbclient
 ```
@@ -48,6 +51,9 @@ samba-tool domain info 127.0.0.1
 "Как видим че то не так, надо перезапустить машинку" - Дима©
 
 ### HQ-CLI
+
+!!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
+
 ```
 hostnamectl set-hostname hq-cli.au-team.irpo
 ```
@@ -559,6 +565,9 @@ systemctl restart nftables
 ### 7. APACHE-EBACHE
 
 ## HQ-SRV
+
+!!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
+
 ```
 apt update && apt install -y apache*
 ```
