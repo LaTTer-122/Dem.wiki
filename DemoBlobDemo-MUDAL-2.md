@@ -75,6 +75,12 @@ apt-get install -y admc
 ```
 admc
 ```
+Если при установке или вводе admc возникает ошибка, то пишем следующее:
+```
+kinit administrator
+```
+и вводим пароль P@ssw0rd
+
 Если admc долго не может запуститься(не выдает ошибок, но не запускается), то внесите изменения в файл /etc/krb5.conf
 ```
 nano /etc/krb5.conf
@@ -96,9 +102,12 @@ CREATE GROUP
 
 ![image](https://github.com/user-attachments/assets/587da5ff-58af-45c6-89ee-cbdb423733cb)
 
-![image](https://github.com/user-attachments/assets/fe2e0a91-1857-4e68-b5c5-39996d7a58ee)
+![изображение](https://github.com/user-attachments/assets/98fd8d51-0ac6-439d-8da5-3985a49e9808)
 
-![image](https://github.com/user-attachments/assets/0ce9d851-8663-40a4-944e-67369a703017)
+![изображение](https://github.com/user-attachments/assets/2c2dc1c7-227a-4e3a-81af-5190b8d20b21)
+
+![изображение](https://github.com/user-attachments/assets/4ba069e7-8fc8-47c1-abb7-7c1bef278082)
+
 
 ## 2. HQ-SRV RAID_NOSHADOW LEGENDS 
 
