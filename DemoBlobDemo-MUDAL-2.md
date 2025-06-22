@@ -108,6 +108,34 @@ CREATE GROUP
 
 ![изображение](https://github.com/user-attachments/assets/4ba069e7-8fc8-47c1-abb7-7c1bef278082)
 
+Терминал >> su  
+
+%hq ALL=(ALL) NOPASSWD: /bin/cat, /bin/grep, /usr/bin/id  
+
+Выполните импорт пользователей из файла users.csv. Файл будет располагаться на виртуальной машине BR-SRV в папке /opt  
+
+## BR-SRV  
+```
+apt install -y dos2unix
+cd /opt
+curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/import_users.sh
+ls /opt
+dos2unix ~/import_users
+```
+
+![изображение](https://github.com/user-attachments/assets/fd7e9439-0125-4b01-849d-520133da8a43)
+
+Проверяем наличие скрипта:
+```
+nano /opt/import_users.sh
+```
+
+![изображение](https://github.com/user-attachments/assets/dd08e76d-edf0-43e6-8522-4239277c5ab4)
+
+```
+chmod +x /opt/import__users.sh
+/opt/import_users.sh
+```
 
 ## 2. HQ-SRV RAID_NOSHADOW LEGENDS 
 
@@ -262,12 +290,16 @@ systemct restart chronyd
 ```
 apt install -y ansible
 mkdir -p /etc/ansible
+apt install dos2unix -y
+cd /etc/ansible
+curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/hosts.file
+dos2unix /etc/ansible/hosts.file
 nano /etc/ansible/hosts
 ```
 ```
 [hq]
 HQ-SRV ansible_host=sshuser@hq-srv.au-team.irpo ansible_port=2024
-HQ-CLI ansible_host=sshuser@hq-cli.au-team.irpo ansible_port=2024
+HQ-CLI ansible_host=hq-cli.au-team.irpo 
 HQ-RTR ansible_host=hq-rtr.au-team.irpo
 
 [br]
@@ -277,7 +309,7 @@ BR-RTR ansible_host=br-rtr.au-team.irpo
 ssh-keygen -t rsa -b 2048
 ssh-copy-id hq-rtr.au-team.irpo                                                  // пароль toor
 ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo                                  // пароль P@ssw0rd
-ssh-copy-id -p 2024 sshuser@hq-cli.au-team.irpo                                  // пароль P@ssw0rd  
+ssh-copy-id hq-cli.au-team.irpo                                                  // пароль P@ssw0rd  
 ssh-copy-id br-rtr.au-team.irpo                                                  // пароль toor
 ```
 проверяем
@@ -315,6 +347,11 @@ systemctl restart sshd
 ```
 apt install –y docker.io docker.compose
 systemctl enable --now docker.service
+apt install dos2unix -y
+cd ~/
+curl -O https://raw.githubusercontent.com/4bobus/laba/main/files/wiki.yml
+dos2unix ~/wiki.yml
+Проверяем его наличие:
 nano ~/wiki.yml
 ```
 ### MEDIA-WIKI Boss1
@@ -521,9 +558,6 @@ systemctl restart nftables
 
 ### 7. APACHE-EBACHE
 
-![изображение](https://github.com/user-attachments/assets/1ce9cd7c-5597-4945-889e-bc1a97b55e32)
-
-
 ## HQ-SRV
 ```
 apt update && apt install -y apache*
@@ -629,6 +663,9 @@ chmod -R 0755 /var/www/html/moodle
 ```
 chown -R www-data:www-data /var/www/html/moodle
 ```
+
+![изображение](https://github.com/user-attachments/assets/1ce9cd7c-5597-4945-889e-bc1a97b55e32)
+
 Пишем конфигурационный файл apach’а 
 ```
 nano /etc/apache2/sites-available/moodle.conf
@@ -722,6 +759,12 @@ apt install nginx -y
 systemctl start nginx
 systemctl enable nginx
 ```
+
+apt install dos2unix -y
+cd /etc/nginx/sites-available
+curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/reverse-proxy.conf
+И проверяем
+
 Создаем и заполняем конфиh
 ```
 nano /etc/nginx/sites-available/reverse-proxy.conf
