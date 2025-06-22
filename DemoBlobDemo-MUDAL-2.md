@@ -511,6 +511,10 @@ systemctl restart nftables
 ```
 
 ### APACHE-EBACHE
+
+![изображение](https://github.com/user-attachments/assets/1ce9cd7c-5597-4945-889e-bc1a97b55e32)
+
+
 ## HQ-SRV
 ```
 apt update && apt install -y apache*
@@ -557,6 +561,16 @@ mysql
 ```
 ```
 > EXIT;
+```
+Если вдруг при вводе данных параметров базы данных будет вылазить ошибка – данной базы данных не существует, данному пользователю не даны права на создание базы данных, то удаляем их и создаем заново:
+```
+mysql
+```
+```
+>DROP DATABASE moodledb;
+```
+```
+>DROP USER 'moodle'@'localhost';
 ```
 Устанавливаем Git:
 ```
