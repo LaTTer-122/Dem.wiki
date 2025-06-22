@@ -1,5 +1,5 @@
 ## BlobDemoBlob MUDAL 3
-# Перенастройка IP-туннеля  
+# 3. Перенастройка IP-туннеля  
 ## HQ-RTR
 ```
 apt install -y strongswan
@@ -97,7 +97,7 @@ ping 192.168.200.2
 
 ![изображение](https://github.com/user-attachments/assets/70d96ed0-1151-4c54-85f6-324399af2314)
 
-# Настройка межсетевого экрана между HQ-RTR и BR-RTR
+# 4. Настройка межсетевого экрана между HQ-RTR и BR-RTR
 ## HQ-RTR Strashilko
 ```
 nano /etc/nftables.conf
@@ -218,12 +218,12 @@ ping 192.168.200.2
 
 ![изображение](https://github.com/user-attachments/assets/028a5037-299c-4cca-b7ab-9938b4d8c319)
 
-# Принт-сервер на HQ-SRV
+# 5. Принт-сервер на HQ-SRV
 Пока настройка неправильная, надеюсь Дима поправит
 
 ![изображение](https://github.com/user-attachments/assets/5e236a39-3d0d-4deb-8dcf-32bf21376117)
 
-# Логирование rsyslog
+# 6. Логирование rsyslog
 ## HQ-SRV Rysya {Руся}
 ```
 apt install -y rsyslog
@@ -351,13 +351,13 @@ nano /etc/logrotate.d/rsyslog
 
 Все.
 
-##  “Мониторинг устройств с помощью открытого программного обеспечения”
+##  7. “Мониторинг устройств с помощью открытого программного обеспечения”
 
 ![изображение](https://github.com/user-attachments/assets/02289e13-3e70-403a-aa74-9258f890a40b)
 
 ![изображение](https://github.com/user-attachments/assets/e9f562bb-ec07-4e54-bc10-2c3977ccbb95)
 
-# Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
+# 8. Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
 ## HQ-SRV  
 Возвращаем sshuser’а в конфиге ssh, если вы меняли.
 nano /etc/ssh/sshd_config
@@ -433,7 +433,7 @@ cat /etc/ansible/PC_INFO/hq-srv.yml
 
 ![изображение](https://github.com/user-attachments/assets/98e4038e-58b9-45ac-9c1e-1c2eb5463436)
 
-# Механизм резервного копирования конфигурации для машин HQ-RTR и BR-RTR, через Ansible
+# 9. Механизм резервного копирования конфигурации для машин HQ-RTR и BR-RTR, через Ansible
 ##  BR-SRV
 Необходимо, чтобы на HQ-RTR и BR-RTR обязательно был установлен sudo. По идее, он там и так должен быть, но на всякий случай:
 ```
