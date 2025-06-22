@@ -1,4 +1,4 @@
-### HQ-Rtr
+### HQ-RTR
 ```
 hostnamectl set-hostname hq-rtr.au-team.irpo; exec bash
 ```
@@ -65,7 +65,7 @@ echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 
 
-## FRR
+## HQ-RTR-FыR-FыR-FыR 
 ```
 apt update && apt install frr
 ```
@@ -148,7 +148,8 @@ apt install sudo
 echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
-## FRR-BR-RTR
+## BR-RTR FыR-FыR-FыR
+
 ![image](https://github.com/user-attachments/assets/737f3ce1-d43e-4254-8fd8-803e586261e1)
 
 ![image](https://github.com/user-attachments/assets/39019ea5-4fb2-4c6b-9cf7-0f5b09890cf2)
@@ -227,7 +228,7 @@ ping 192.168.100.1
 ```
 Также для проверки туннеля
 
-### HQ-SRV OPENSSH
+### HQ-SRV(RTR?) SSH
 
 
 ```
