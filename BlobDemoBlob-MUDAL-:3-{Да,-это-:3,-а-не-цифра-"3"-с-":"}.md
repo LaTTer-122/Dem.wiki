@@ -1,5 +1,5 @@
 ## BlobDemoBlob MUDAL 3
-Перенастройка IP-туннеля  
+# Перенастройка IP-туннеля  
 ## HQ-RTR
 ```
 apt install -y strongswan
@@ -350,6 +350,12 @@ nano /etc/logrotate.d/rsyslog
 ![изображение](https://github.com/user-attachments/assets/d0489122-f1eb-4354-94e1-50e2f51f78b2)
 
 Все.
+
+##  “Мониторинг устройств с помощью открытого программного обеспечения”
+
+![изображение](https://github.com/user-attachments/assets/02289e13-3e70-403a-aa74-9258f890a40b)
+
+![изображение](https://github.com/user-attachments/assets/e9f562bb-ec07-4e54-bc10-2c3977ccbb95)
 
 # Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
 ## HQ-SRV  
