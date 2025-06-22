@@ -27,6 +27,9 @@ nano /etc/ipsec.secrets
 ***172.16.4.2 172.16.5.2 : PSK “123qweR%”***
 
 ![изображение](https://github.com/user-attachments/assets/1b82c36c-7630-4474-90e5-943acc901a3c)
+
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+
 ```
 nano /etc/strongswan.d/charon.conf
 ```
@@ -77,6 +80,7 @@ nano /etc/strongswan.d/charon.conf
 
 ![изображение](https://github.com/user-attachments/assets/5129f0ff-ab3c-44f1-84ef-f70170bd6f70)
 
+!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 ```
 ipsec restart 
 apt install -y tcpdump
