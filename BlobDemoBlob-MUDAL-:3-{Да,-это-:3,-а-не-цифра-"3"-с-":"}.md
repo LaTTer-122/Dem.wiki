@@ -454,10 +454,6 @@ dos2unix /etc/ansible/backup.yml
 nano /etc/ansible/backup.yml
 ```
 
-![изображение](https://github.com/user-attachments/assets/69594a23-6348-4ec0-853b-0535e060ad42)
-
-![изображение](https://github.com/user-attachments/assets/696495f7-d30d-4213-b0cd-be6b7e4ab4bf)
-
 ```
 ---
 - name: Backup your router configuration HQ-RTR and BR-RTR
