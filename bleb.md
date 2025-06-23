@@ -3,16 +3,18 @@
 
 С гитхабом могут случиться разные беды, так что, ниже ссылочки на всякий случай.
 
-*Моя лаба (полный аналог этой лабы с гитхаба, но сделана в ворде, открывается и на HQ-CLI):*
-```
-основная ссылка на облако с файлом [добавим позже]
+Моя лаба (полный аналог этой лабы с гитхаба, но сделана в ворде, открывается и на HQ-CLI):  
+https://disk.yandex.ru/d/cHy8eAOWCaprVA  
+сам файл (сейчас прикреплю)  
+Чьято лаба:  
+https://github.com/4bobus/laba  
+Пример готового отчета:  
+https://github.com/4bobus/laba/blob/2ffa02f13e98c4a8ac716e8e08e0b6cf1ac3b2f7/%D0%9E%D1%82%D1%87%D0%B5%D1%82.docx  
+сам файл (следующим прикреплю)  
 
-резервная ссылка на другое облако с файлом [добавим позже]
+[Отчет (1).docx](https://github.com/user-attachments/files/20865142/1.docx)
 
-сам файл (если LT научится прикреплять файлы) [добавим позже]{Ща попробую}
-```
-[zapret-discord-youtube-1.7.2b(1).zip](https://github.com/user-attachments/files/20829752/zapret-discord-youtube-1.7.2b.1.zip)
-Научился - LT
+[nasha laba.docx](https://github.com/user-attachments/files/20865152/nasha.laba.docx)
 
 
 лаба (demo1):
