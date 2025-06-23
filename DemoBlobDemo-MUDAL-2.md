@@ -187,8 +187,8 @@ Mkfs.ext4 /dev/md0
 ```
 Создайте точку монтирования и настройте автоматическое монтирование в /etc/fstab
 ```
-mkdir -p /raid5
-echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab
+mkdir -p /raid5 {0}
+echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab  {0}
 ```
 Монтируем файловую систему
 ```
@@ -203,12 +203,15 @@ mount -a
 
 ```
 apt install -y nfs-kernel-server
-mkdir –p /raid5/nfs
-chmod 777 /raid5/nfs/
+mkdir –p /raid5/nfs          {0}
+chmod 777 /raid5/nfs/        {0}
 nano /etc/exports
 ```
 
 ![изображение](https://github.com/user-attachments/assets/aa8401a0-c3c6-46a6-b8b6-bd62a5084791)
+
+![изображение](https://github.com/user-attachments/assets/6293ddfa-4cb0-4961-b788-62681046d783)
+
 
 Применяем изменения в конфигурации NFS
 ```
@@ -230,6 +233,9 @@ mkdir -p /mnt/nfs
 nano /etc/fstab
 ```
 ![изображение](https://github.com/user-attachments/assets/7886c228-a5b8-4617-a0bf-2db3569b46d0)
+
+![изображение](https://github.com/user-attachments/assets/f4cb7ffb-8d78-4595-8bde-5df1978b6379)
+
 
 ```
 mount -a 
@@ -534,6 +540,16 @@ chain prerouting {
         }
 ```
 
+### {VT}
+```
+chain prerouting {
+                type nat hook prerouting priority filter; policy accept
+                ip daddr 172.16.5.2 tcp dport 3015 dnat ip to 192.168.200.2:3015
+                ip daddr 172.16.5.2 tcp dport 80 dnat ip to 192.168.200.2:8086
+        }
+```
+
+
 ![изображение](https://github.com/user-attachments/assets/0eea0cba-1b74-4152-a681-222752ca732f)
 
 ```
@@ -548,6 +564,13 @@ nano /etc/nftables.conf
     chain prerouting {
                 type nat hook prerouting priority filter; policy accept
                 ip daddr 172.16.4.1 tcp dport 2024 dnat ip to 192.168.100.2:2024
+        }
+```
+### {VT}  
+```
+ chain prerouting {
+                type nat hook prerouting priority filter; policy accept
+                ip daddr 172.16.4.1 tcp dport 3015 dnat ip to 192.168.100.2:3015
         }
 ```
 
