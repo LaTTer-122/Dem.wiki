@@ -518,8 +518,7 @@ http://wiki.au-team.irpo:8080/
 
 ![изображение](https://github.com/user-attachments/assets/e943245c-3a49-43a7-8edc-3fa9a31db408)
 
-Если нет то 
-![изображение](https://github.com/user-attachments/assets/a532a889-9a84-4fad-b471-023daa158d3b)
+Если нет то Хоспаде куда я жмав
 
 
 ### 6. Меняем NFT(ables)
