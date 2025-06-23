@@ -257,8 +257,6 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
 ОБЯЗАТЕЛЬНО СТОПАЕМ И ПЕРЕЗАПУСКАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
 
-![изображение](https://github.com/user-attachments/assets/7762c174-58a5-4678-bbab-b219d7ebf9ef)
-
 ### BR-SRV SSH
 
 ```
