@@ -321,7 +321,7 @@ logger -p user.info "Test info"
 logger -p user.warning "Test warning"
 logger -p user.error "Test error"
 Проверяем:
-У Димы плохой скрин, так что хз какая команда, скорее всего:
+У меня плохой скрин, так что хз какая команда, скорее всего:
 tail /opt/hq-srv/rsyslog.txt
 
 ![изображение](https://github.com/user-attachments/assets/fca0d1b2-56d6-4f36-b876-6e08c571d236)
