@@ -349,10 +349,7 @@ nano /etc/logrotate.d/rsyslog
 Все.
 
 ##  7. “Мониторинг устройств с помощью открытого программного обеспечения”
-
-![изображение](https://github.com/user-attachments/assets/02289e13-3e70-403a-aa74-9258f890a40b)
-
-![изображение](https://github.com/user-attachments/assets/e9f562bb-ec07-4e54-bc10-2c3977ccbb95)
+Туть неть 
 
 # 8. Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
 ## HQ-SRV  
