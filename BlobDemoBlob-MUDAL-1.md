@@ -85,7 +85,7 @@ systemctl restart frr
 vtysh
 ```
 ![image](https://github.com/user-attachments/assets/341b7e12-fa3b-426e-a430-7cd1318fee58)  
-{VT}  
+## {VT}  
 ![изображение](https://github.com/user-attachments/assets/e7de284c-c755-4e8d-a81c-159accec126f)
 
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
@@ -131,7 +131,7 @@ systemctl restart networking
 ```
 nano /etc/sysctl.conf
 ```
-{VT} 
+## {VT}  
 
 ![изображение](https://github.com/user-attachments/assets/3b32923b-500d-44b2-bd9e-78d05c3d10e9)  
 
@@ -145,7 +145,7 @@ nano /etc/nftables.conf
 ```
 ![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
 
-{VT}  
+## {VT}  
 ![изображение](https://github.com/user-attachments/assets/a5e2a664-3708-41b8-9985-34ebfb451a62)
 
 ```
@@ -175,6 +175,10 @@ echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ![image](https://github.com/user-attachments/assets/6035c821-332c-4c16-9757-a880f145df8f)
 
 ![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
+### {VT}  
+
+![изображение](https://github.com/user-attachments/assets/bdfdc547-be01-4507-9187-f3fbe213712d)
+
 
 ![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
 
@@ -202,6 +206,11 @@ gateway 192.168.100.1
 ```
 systemctl restart networking
 ```
+### {VT}  
+
+![изображение](https://github.com/user-attachments/assets/a83921af-0fca-4c53-8620-76a5f9dca429)
+
+
 ```
 useradd -u 1010 -m -s /bin/bash sshuser
 passwd sshuser
@@ -231,6 +240,11 @@ gateway 192.168.200.1
 ```
 systemctl restart networking
 ```
+### {VT}  
+
+![изображение](https://github.com/user-attachments/assets/3dd49902-cdc5-438f-b190-3dda9c9d7fc6)  
+
+
 ```
 useradd -u 1010 -m -s /bin/bash sshuser
 passwd sshuser
@@ -245,7 +259,7 @@ ping 192.168.100.1
 Также для проверки туннеля
 
 ### HQ-SRV(RTR?) SSH
-
+{3015}
 
 ```
 nano /etc/ssh/sshd_config
@@ -274,7 +288,7 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ОБЯЗАТЕЛЬНО СТОПАЕМ И ПЕРЕЗАПУСКАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
 
 ### BR-SRV SSH
-
+{3015}
 ```
 nano /etc/ssh/sshd_config
 ```
