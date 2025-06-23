@@ -242,8 +242,6 @@ Lets check
 
 ### 3. ЧМОНЯ! (chrony) HQ-RTR
 
-![изображение](https://github.com/user-attachments/assets/8c454962-94a7-4aba-afae-d199c28e90f7)
-
 ```
 apt install -y chrony
 nano /etc/chrony/chrony.conf
@@ -257,8 +255,6 @@ systemctl restart chronyd
 ```
 
 ### ЧМОНЯ-2 HQ-SRV BR-SRV BR-RTR
-
-![изображение](https://github.com/user-attachments/assets/aa01ca94-dc18-44e2-bd6c-766d6f616fae)
 
 ```
 apt install -y chrony
