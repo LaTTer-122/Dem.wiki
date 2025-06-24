@@ -180,6 +180,7 @@ systemctl enable --now frr
 ```
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
+
 ## HQ-SRV
 
 ```
@@ -225,6 +226,7 @@ echo "Authorized access only" > /etc/issue.net
 ```
 systemctl restart sshd
 ```
+
 
 ## BR-SRV
 ```
@@ -272,6 +274,7 @@ echo "Authorized access only" > /etc/issue.net
 systemctl restart sshd
 ```
 
+
 ## HQ-CLI
 Необходимо сменить таймзону на нашу:
 
@@ -286,7 +289,7 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
 
 
-### HQ-RTR ISC-DHCP
+## HQ-RTR ISC-DHCP
 
 ```
 apt install isc-dhcp-server
@@ -313,7 +316,8 @@ systemctl restart isc-dhcp-server.service
 ```
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
-### HQ-SRV DNSMASQ
+
+## HQ-SRV DNSMASQ
 
 ```
 apt update && apt install -y dnsmasq
@@ -356,7 +360,7 @@ nano /usr/share/dnsmasq/init-system-common
 systemctl restart dnsmasq
 ```
 На ВСЕХ устройствах нужно в ресолве поставить айпишник нашего dns-сервера:
-HQ-RTR, BR-RTR, HQ-SRV, BR-SRV, HQ-CLI
+**HQ-RTR, BR-RTR, HQ-SRV, BR-SRV, HQ-CLI**
 ```
 nano /etc/resolv.conf
 ```
