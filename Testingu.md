@@ -23,6 +23,20 @@ graph TD;
 
 
 - [x] Подготвиться к Демо
-- [ ] Прийти на демо
+- [ ] \(optional) Прийти на демо
 - [x] Быть долбоебом
 - [ ] Сломать все стенды командой ssh netris.rocketnine.space 
+
+
+
+- amerika sosat
+  - amerika sosat!
+    - sosal amerika!!!
+
+
+<sub> down </sub>  
+<sup> sup </sup>
+
+
+☕ 
+💀  <- Laterus 👍 
