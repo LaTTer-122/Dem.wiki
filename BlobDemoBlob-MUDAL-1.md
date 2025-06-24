@@ -64,8 +64,6 @@ apt install sudo
 echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
-
-
 ### HQ-RTR-FыR-FыR-FыR 
 ```
 apt update && apt install frr
@@ -91,6 +89,8 @@ systemctl restart frr
 systemctl enable --now frr
 ```
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+
+
 
 ## BR-RTR
 ```
@@ -181,6 +181,7 @@ systemctl enable --now frr
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 
+
 ## HQ-SRV
 
 ```
@@ -226,6 +227,7 @@ echo "Authorized access only" > /etc/issue.net
 ```
 systemctl restart sshd
 ```
+
 
 
 ## BR-SRV
@@ -275,6 +277,7 @@ systemctl restart sshd
 ```
 
 
+
 ## HQ-CLI
 Необходимо сменить таймзону на нашу:
 
@@ -287,6 +290,7 @@ timedatectl set-timezone Asia/Yekaterinburg
 hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
 ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
+
 
 
 ## HQ-RTR ISC-DHCP
@@ -315,6 +319,7 @@ subnet 192.168.10.0 netmask 255.255.255.240 {
 systemctl restart isc-dhcp-server.service
 ```
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+
 
 
 ## HQ-SRV DNSMASQ
@@ -360,7 +365,8 @@ nano /usr/share/dnsmasq/init-system-common
 systemctl restart dnsmasq
 ```
 На ВСЕХ устройствах нужно в ресолве поставить айпишник нашего dns-сервера:
-**HQ-RTR, BR-RTR, HQ-SRV, BR-SRV, HQ-CLI**
+
+**HQ-RTR, BR-RTR, HQ-SRV, BR-SRV, HQ-CLI:**
 ```
 nano /etc/resolv.conf
 ```
