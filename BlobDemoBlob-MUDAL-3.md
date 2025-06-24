@@ -404,7 +404,161 @@ nano /etc/logrotate.d/rsyslog
 Все.
 
 # 7. Мониторинг устройств с помощью открытого программного обеспечения
-Туть неть 
+
+> Советовал бы сначала выполнить 8 и 9 задание
+
+## HQ-SRV
+
+```
+wget https://repo.zabbix.com/zabbix/7.4/release/debian/pool/main/z/zabbix-release/zabbix-release_7.4-0.2%2Bdebian12_all.deb
+```
+```
+dpkg -i zabbix-release_7.4-0.2%2Bdebian12_all.deb
+```
+```
+apt update
+```
+```
+apt install zabbix-server-mysql zabbix-frontend-php zabbix-agent php php-mysql php-bcmath php-mbstring zabbix-sql-scripts zabbix-apache-conf mariadb-server
+```
+
+![image](https://github.com/user-attachments/assets/265fc541-5d9e-473e-9026-a320e2f8f870)
+
+```
+zcat /usr/share/zabbix/sql-scripts/mysql/server.sql.gz | sudo mysql -u zabbix -p Zabbix
+```
+
+![image](https://github.com/user-attachments/assets/9e55bbf5-2fed-44f3-9402-820e0573711c)
+
+```
+nano /etc/zabbix/zabbix_server.conf
+```
+Указываем:
+
+DBName=zabbix
+
+DBUser=zabbix
+
+DBPassword=P@ssw0rd
+
+![image](https://github.com/user-attachments/assets/47e829a0-6d07-48bc-8e5c-a5cfd5dd654e)
+
+Запускаем службу:
+
+```
+systemctl enable --now zabbix-server
+```
+
+![image](https://github.com/user-attachments/assets/355db7eb-2ac2-49a3-b4fc-3372c3a37a69)
+
+Символьная ссылка
+
+```
+ln -s /usr/share/zabbix /var/www/html/mon
+```
+
+Настраиваем php:
+
+```
+nano /etc/php/8.2/apache2/php.ini
+```
+
+Меняем следующие значения:
+
+```
+max_execution_time = 300
+max_input_time = 300
+post_max_size = 16M
+```
+
+![image](https://github.com/user-attachments/assets/df276942-ae4d-46bc-82eb-d435743c5f6f)
+
+![image](https://github.com/user-attachments/assets/d4160f5c-b14b-4baf-831f-b35c350dcebe)
+
+Перезапускаем apache:
+
+![image](https://github.com/user-attachments/assets/f065892b-12c9-461b-8bb7-2cc4c581b254)
+
+![image](https://github.com/user-attachments/assets/a0148079-3928-4560-84f3-2f908f116bd4)
+
+![image](https://github.com/user-attachments/assets/ea8addbf-0abe-4c1b-b536-f3d6df48b81c)
+
+![image](https://github.com/user-attachments/assets/c1f78ff8-409f-4662-8c3b-22cd7d12aef8)
+
+```
+sudo systemctl restart apache2
+```
+
+Перенастраиваем DNS:
+
+```
+nano /etc/dnsmasq.conf
+```
+
+ctrl+end
+
+![image](https://github.com/user-attachments/assets/671109f7-d965-4371-b3ae-14d81416ef02)
+
+Теперь интерфейс доступен по адресу:
+
+http://mon.au-team.irpo/
+
+![image](https://github.com/user-attachments/assets/1f55c321-e69a-4fb2-96ef-00d78010bfbc)
+
+Настройка пользовательских учетных данных:
+
+После установки войдите через браузер и авторизуйтесь с логином "admin" и паролем "P@ssw0rd". Эти данные можно изменить в интерфейсе Zabbix после входа — раздел "Administration → Users"
+
+ПАРОЛЬ ЛОГИН ОТ ЗАБИКСА admin zabbix МЕНЯЕМ ПАРОЛЬ НА P@ssw0rd:
+
+![image](https://github.com/user-attachments/assets/41f699c0-9355-44c9-a662-792933502f10)
+
+```
+wget https://repo.zabbix.com/zabbix/7.4/release/debian/pool/main/z/zabbix-release/zabbix-release_7.4-0.2%2Bdebian12_all.deb
+```
+```
+dpkg -i zabbix-release_7.4-0.2%2Bdebian12_all.deb
+```
+```
+apt install zabbix-agent
+```
+```
+nano /etc/zabbix/zabbix_agentd.conf
+```
+
+Там ищем server ServerActive пишешь ip-сервера HQ-SRV, потом в hostname ниже чуть чем serverActive пишем хостнейм.
+
+![image](https://github.com/user-attachments/assets/02fccbe8-8766-4b6a-aa70-ca00a967e11a)
+
+Идешь в cli в веб версии по скрину что выше добовляешь сревер пишешь ip туда сюда и обезатЛЬНО !!!! прям срочно нужно в хост груп указать Linux server Linux By zubbix agent
+
+![image](https://github.com/user-attachments/assets/dbdfec0a-2ec7-44bf-b0ec-89adb8968039)
+
+![image](https://github.com/user-attachments/assets/a721e031-8bb0-48bd-8e68-56d2f3b7014c)
+
+Статистика дашборды:
+
+![image](https://github.com/user-attachments/assets/0aa9ca80-ab99-4852-8d43-4f318c842abc)
+
+Редактируем:
+
+![image](https://github.com/user-attachments/assets/8575f362-a0b7-4f29-add4-47a61d7de58b)
+
+Адд виджит пикаем график:
+
+![image](https://github.com/user-attachments/assets/fba87344-bff2-40f3-a034-101cb6089935)
+
+![image](https://github.com/user-attachments/assets/91c021f2-95d6-4b82-81bd-6347c083204a)
+
+Слева в инпуте выбираем сервера а с право выбираем параметры:
+
+![image](https://github.com/user-attachments/assets/2be833ee-3f79-4c3a-acc5-a9695232bd94)
+
+![image](https://github.com/user-attachments/assets/a97d17b7-b280-4aae-9af1-488859cbc1f6)
+
+> Повезло если все робит
+
+
 
 # 8. Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
 ## HQ-SRV  
