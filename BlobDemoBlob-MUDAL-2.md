@@ -235,7 +235,7 @@ cat /proc/mdstat
 
 Сохраняем конфигурацию массива в файл /etc/mdadm.conf
 ```
-mdadm --detail --scan | tea -a /etc/mdadm.conf
+mdadm --detail --scan | tee -a /etc/mdadm.conf
 ```
 Создайте раздел и отформатируйте его в ext4
 ```
@@ -244,6 +244,8 @@ Mkfs.ext4 /dev/md0
 Создайте точку монтирования и настройте автоматическое монтирование в /etc/fstab
 ```
 mkdir -p /raid5 {0}
+```
+```
 echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab  {0}
 ```
 Монтируем файловую систему
@@ -254,28 +256,39 @@ mount -a
 Если предупреждает о daemon-reload, пишем следующее
 ```
 systemctl daemon-reload
+```
+```
 mount -a 
 ```
-
+Устанавливаем и настраиваем nfs-kernel-server:
 ```
 apt install -y nfs-kernel-server
+```
+```
 mkdir –p /raid5/nfs          
+```
+```
 chmod 777 /raid5/nfs/        
+```
+```
 nano /etc/exports
 ```
 
 ![изображение](https://github.com/user-attachments/assets/aa8401a0-c3c6-46a6-b8b6-bd62a5084791)
 
-![изображение](https://github.com/user-attachments/assets/6293ddfa-4cb0-4961-b788-62681046d783)
 
 
 Применяем изменения в конфигурации NFS
 ```
 exportfs -ra
+```
+```
 systemctl restart nfs-kernel-server
 ```
 На этом настройка RAID на HQ-SRV завершена. Теперь необходимо знать следующее
-**ЖЕЛАТЕЛЬНО ПЕРЕЗАГРУЖАТЬ HQ-SRV**
+
+**ЖЕЛАТЕЛЬНО НЕ ПЕРЕЗАГРУЖАТЬ HQ-SRV**
+
 При его перезагрузке или неправильной настройке RAID, диски ломаются и вместо md0 появляется md127. Если это произошло, вот команда, которая все фиксит
 ```
 update-initramfs –u
@@ -286,11 +299,12 @@ update-initramfs –u
 Переходим в терминал >> su
 ```
 mkdir -p /mnt/nfs
+```
+```
 nano /etc/fstab
 ```
 ![изображение](https://github.com/user-attachments/assets/7886c228-a5b8-4617-a0bf-2db3569b46d0)
 
-![изображение](https://github.com/user-attachments/assets/f4cb7ffb-8d78-4595-8bde-5df1978b6379)
 
 
 ```
