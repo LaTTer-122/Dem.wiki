@@ -38,5 +38,5 @@ graph TD;
 <sup> sup </sup>
 
 
-☕ 
+☕   
 💀  <- Laterus 👍 
