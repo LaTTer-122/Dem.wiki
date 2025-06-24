@@ -294,7 +294,7 @@ lpoptions -d CUPS
 
 ![image](https://github.com/user-attachments/assets/efd437a5-abb7-4aa3-aed6-9a2f172253e4)
 
-> По идееЮ cups должен быть успешно подключен
+> По идее cups должен быть успешно подключен
 
 ```
 lpadmin -x Cups-PDF
