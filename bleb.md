@@ -130,7 +130,7 @@ HQ-SRV – перед установкой moodle (apache)
 
 ![изображение](https://github.com/user-attachments/assets/553bd456-1678-4721-a2d4-0ea1cef1fafc)
 
-Туннель
+### Туннель
 Буду использовать gre.
 Вставляем скрин интерфейса:  
 HQ-RTR  
