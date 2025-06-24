@@ -8,8 +8,8 @@ apt update && apt install -y samba* krb5* winbind smbclient
 ```
 
 > РЕКОМЕНДАЦИЯ пока устанавливается самба: 
-НА CLI: apt-get update && apt-get install -y task-auth-ad-sssd 
-НА CLI: настроить порт 22 в ssh и systemctl restart sshd.
+НА HQ-CLI: apt-get update && apt-get install -y task-auth-ad-sssd 
+НА HQ-CLI: настроить порт 22 в ssh и systemctl restart sshd.
 НА HQ-SRV: apt update && apt install mdadm -y
 
 
