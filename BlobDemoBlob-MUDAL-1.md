@@ -286,6 +286,7 @@ systemctl restart sshd
 ```
 timedatectl set-timezone Asia/Yekaterinburg
 ```
+И поставить имя пользователя:
 ```
 hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
