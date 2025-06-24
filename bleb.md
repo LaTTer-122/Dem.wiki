@@ -16,12 +16,6 @@ https://github.com/4bobus/laba/blob/2ffa02f13e98c4a8ac716e8e08e0b6cf1ac3b2f7/%D0
 
 [nasha laba.docx](https://github.com/user-attachments/files/20865152/nasha.laba.docx)
 
-
-лаба (demo1):
-
-основная ссылка на облако с файлом [добавим позже]  
-резервная ссылка на другое облако с файлом [добавим позже]  
-сам файл (если LT научится прикреплять файлы) [добавим позже]  
 ```
 Заходим на стенды:
 1 модуль 
