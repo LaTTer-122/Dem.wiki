@@ -517,7 +517,11 @@ DBUser=zabbix
 
 DBPassword=P@ssw0rd
 
+**_!!ATTENTION!! нужно отобразить скриншот этих данных в отчете !!ATTENTION!!_**
+
 ![image](https://github.com/user-attachments/assets/47e829a0-6d07-48bc-8e5c-a5cfd5dd654e)
+
+**_!!ATTENTION!! нужно отобразить скриншот этих данных в отчете !!ATTENTION!!_**
 
 Запускаем службу:
 
@@ -587,7 +591,11 @@ http://mon.au-team.irpo/
 
 ПАРОЛЬ ЛОГИН ОТ ЗАБИКСА admin zabbix МЕНЯЕМ ПАРОЛЬ НА P@ssw0rd:
 
+**_!!ATTENTION!! нужно отобразить скриншот данных профиля в отчете !!ATTENTION!!_**
+
 ![image](https://github.com/user-attachments/assets/41f699c0-9355-44c9-a662-792933502f10)
+
+**_!!ATTENTION!! нужно отобразить скриншот данных профиля в отчете !!ATTENTION!!_**
 
 ```
 wget https://repo.zabbix.com/zabbix/7.4/release/debian/pool/main/z/zabbix-release/zabbix-release_7.4-0.2%2Bdebian12_all.deb
@@ -630,7 +638,11 @@ nano /etc/zabbix/zabbix_agentd.conf
 
 ![image](https://github.com/user-attachments/assets/2be833ee-3f79-4c3a-acc5-a9695232bd94)
 
+**_!!ATTENTION!! нужно отобразить скриншот рабочего интерфейса в отчете !!ATTENTION!!_**
+
 ![image](https://github.com/user-attachments/assets/a97d17b7-b280-4aae-9af1-488859cbc1f6)
+
+**_!!ATTENTION!! нужно отобразить скриншот рабочего интерфейса в отчете !!ATTENTION!!_**
 
 > Повезло если все робит
 
