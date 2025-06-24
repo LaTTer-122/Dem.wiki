@@ -1,4 +1,5 @@
-### HQ-RTR
+# НАЧАЛЬНАЯ НАСТРОЙКА
+## HQ-RTR
 ```
 hostnamectl set-hostname hq-rtr.au-team.irpo; exec bash
 ```
@@ -65,7 +66,7 @@ echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 
 
-## HQ-RTR-FыR-FыR-FыR 
+### HQ-RTR-FыR-FыR-FыR 
 ```
 apt update && apt install frr
 ```
@@ -148,7 +149,7 @@ apt install sudo
 echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
-## BR-RTR FыR-FыR-FыR
+### BR-RTR FыR-FыR-FыR
 
 ```
 apt update && apt install frr -y
@@ -210,6 +211,20 @@ echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ping 192.168.200.1
 ```
 пинг проверит туннель и айпишник одновременно. не пингуется - все плохо
+### SSH
+```
+nano /etc/ssh/sshd_config
+```
+![image](https://github.com/user-attachments/assets/71980cc5-efc7-42f2-a419-84b7c6a0888c)
+
+![image](https://github.com/user-attachments/assets/164dd5ba-d2d4-42ad-976d-af1c150c68b5)
+
+```
+echo "Authorized access only" > /etc/issue.net
+```
+```
+systemctl restart sshd
+```
 
 ## BR-SRV
 ```
@@ -242,8 +257,7 @@ ping 192.168.100.1
 ```
 Также для проверки туннеля
 
-### HQ-SRV SSH
-
+### SSH
 ```
 nano /etc/ssh/sshd_config
 ```
@@ -259,6 +273,7 @@ systemctl restart sshd
 ```
 
 ## HQ-CLI
+Необходимо сменить таймзону на нашу:
 
 Заходим в терминал >> su
 
@@ -270,19 +285,6 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
 ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
 
-### BR-SRV SSH
-```
-nano /etc/ssh/sshd_config
-```
-
-![изображение](https://github.com/user-attachments/assets/c3938bd9-ac54-44b4-a411-6d7d3c8b88cd)
-
-![изображение](https://github.com/user-attachments/assets/45943d45-e3eb-4ee2-8894-e11a9afd9d84)
-
-```
-echo "Authorized access only" > /etc/issue.net
-systemctl restart sshd
-```
 
 ### HQ-RTR ISC-DHCP
 
