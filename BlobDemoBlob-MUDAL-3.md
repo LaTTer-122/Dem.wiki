@@ -273,7 +273,7 @@ systemctl enable rsyslog
 systemctl restart rsyslog
 ```
 
-# HQ-RTR 
+## HQ-RTR 
 ```
 apt install -y rsyslog
 ```
