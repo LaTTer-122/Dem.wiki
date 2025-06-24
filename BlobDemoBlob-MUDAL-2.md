@@ -486,6 +486,7 @@ nano /etc/ssh/sshd_config
 systemctl restart sshd
 ```
 > Можно на HQ-SRV скачиваем: git clone git://git.moodle.org/moodle.git
+
 Подобным образом можно поменять конфиг на HQ-SRV и тоже можно будет заходить и на нее.
 **НО не забываем поменять все обратно перед настройкой Ansible и когда будешь заканчивать все демо.**
 
