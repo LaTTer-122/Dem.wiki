@@ -6,6 +6,7 @@ hostnamectl set-hostname hq-rtr.au-team.irpo; exec bash
 ```
 nano /etc/network/interfaces
 ```
+**_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
 ```
 auto ens18
 iface ens18 inet static
@@ -29,10 +30,10 @@ iface tun0 inet tunnel
    endpoint 172.16.5.2
    ttl 255
 ```
+**_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
 ```
 systemctl restart networking
 ```
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 ``` 
 nano /etc/sysctl.conf
 ```
@@ -50,17 +51,26 @@ nano /etc/nftables.conf
 
 ```
 systemctl restart nftables
+```
+```
 systemctl enable --now nftables
 ```
 ```
 /etc/nftables.conf
 ```
+
+Далее необходимо создать пользователя с правами:
+
 ```
 useradd -m -s /bin/bash net_admin
-passwd net_admin         
+```
+```
+passwd net_admin             //пароль P@ssw0rd
 ```
 ```
 apt install sudo
+```
+```
 echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
@@ -78,17 +88,23 @@ systemctl restart frr
 ```
 vtysh
 ```
+**_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
+
+
 ![image](https://github.com/user-attachments/assets/341b7e12-fa3b-426e-a430-7cd1318fee58)  
 
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
 
-![image](https://github.com/user-attachments/assets/ac28924a-4969-430c-b924-b4041194275a)
+
+
+**_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
 
 ```
 systemctl restart frr
+```
+```
 systemctl enable --now frr
 ```
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 
 
@@ -99,6 +115,7 @@ hostnamectl set-hostname br-rtr.au-team.irpo; exec bash
 ```
 nano /etc/network/interfaces
 ```
+**_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
 ```
 auto ens18
 iface ens18 inet static
@@ -118,10 +135,10 @@ iface tun0 inet tunnel
    endpoint 172.16.4.2
    ttl 255
 ```
+**_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
 ```
 systemctl restart networking
 ```
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 ```
 nano /etc/sysctl.conf
 ```
@@ -135,17 +152,26 @@ nano /etc/nftables.conf
 ![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
 ```
 systemctl restart nftables
+```
+```
 systemctl enable --now nftables
 ```
 ```
 /etc/nftables.conf
 ```
+
+Далее необходимо создать пользователя с правами:
+
 ```
 useradd -m -s /bin/bash net_admin
-passwd net_admin
+```
+```
+passwd net_admin            //пароль P@ssw0rd
 ```
 ```
 apt install sudo
+```
+```
 echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
 
@@ -168,17 +194,21 @@ systemctk restart frr
 ```
 vtysh
 ```
+**_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
+
 
 ![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
 
 ![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
 
+**_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
 
 ```
 systemctl restart frr
+```
+```
 systemctl enable --now frr
 ```
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 
 
@@ -200,19 +230,27 @@ gateway 192.168.100.1
 systemctl restart networking
 ```
 
+Здесь тоже нужен пользователь с правами:
 
 ```
 useradd -u 1010 -m -s /bin/bash sshuser
-passwd sshuser
+```
+```
+passwd sshuser     // пароль P@ssw0rd
 ```
 ```
 apt install sudo
+```
+```
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
+
+Пингом проверяем туннель:
+
 ```
 ping 192.168.200.1
 ```
-пинг проверит туннель и айпишник одновременно. не пингуется - все плохо
+
 ### SSH
 ```
 nano /etc/ssh/sshd_config
@@ -250,16 +288,23 @@ systemctl restart networking
 
 ```
 useradd -u 1010 -m -s /bin/bash sshuser
-passwd sshuser
+```
+```
+passwd sshuser          //пароль P@ssw0rd
 ```
 ```
 apt install sudo
+```
+```
 echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 ```
+
+Пингуем для проверки туннеля:
+
 ```
-ping 192.168.100.1
+ping 192.168.100.2
 ```
-Также для проверки туннеля
+
 
 ### SSH
 ```
@@ -302,7 +347,13 @@ apt install isc-dhcp-server
 ```
 nano /etc/init.d/isc-dhcp-server
 ```
+**_!!ATTENTION!! такой же конфиг dhcp отмечаем в отчете !!ATTENTION!!_**
+
+
 ![image](https://github.com/user-attachments/assets/eac0bc54-7f69-4e59-914b-29037ee05716)
+
+
+**_!!ATTENTION!! такой же конфиг dhcp отмечаем в отчете !!ATTENTION!!_**
 
 ```
 nano /etc/dhcp/dhcpd.conf
@@ -316,10 +367,16 @@ subnet 192.168.10.0 netmask 255.255.255.240 {
         option domain-name "au-team.irpo";
 }
 ```
+**_!!ATTENTION!! такой же конфиг dhcp отмечаем в отчете !!ATTENTION!!_**
+
+![image](https://github.com/user-attachments/assets/b73c9660-36ac-4cfc-8fc0-f2acb2c61c70)
+
+**_!!ATTENTION!! такой же конфиг dhcp отмечаем в отчете !!ATTENTION!!_**
+
+
 ```
 systemctl restart isc-dhcp-server.service
 ```
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 
 
@@ -351,6 +408,8 @@ host-record=br-srv.au-team.irpo,192.168.200.2
 cname=wiki.au-team.irpo,hq-rtr.au-team.irpo
 cname=moodle.au-team.irpo,hq-rtr.au-team.irpo
 ```
+![image](https://github.com/user-attachments/assets/c67a264a-198f-41ef-9748-28d59cfeebf0)
+
 ```
 nano /usr/share/dnsmasq/init-system-common
 ```
