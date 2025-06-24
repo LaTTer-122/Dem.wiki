@@ -7,7 +7,8 @@
 apt update && apt install samba* krb5* winbind smbclient
 ```
 
-> РЕКОМЕНДАЦИЯ пока устанавливается самба: НА CLI: apt-get update && apt-get install -y task-auth-ad-sssd 
+> РЕКОМЕНДАЦИЯ пока устанавливается самба: 
+НА CLI: apt-get update && apt-get install -y task-auth-ad-sssd 
 НА CLI: настроить порт 22 в ssh и systemctl restart sshd.
 НА HQ-SRV: apt update && apt install mdadm -y
 
@@ -57,7 +58,11 @@ samba-tool domain provision
 ```
 samba-tool domain info 127.0.0.1
 ```
-Как видим че то не так, надо перезапустить машинку
+
+![image](https://github.com/user-attachments/assets/3f49c566-502f-4843-b3c8-42f4fcc86db8)
+
+> Можно сразу здесь же скачать: apt install ansible -y
+
 
 ## HQ-CLI
 
@@ -86,6 +91,7 @@ apt-get update && apt-get install -y task-auth-ad-sssd
 ![image](https://github.com/user-attachments/assets/0a0eedc1-7958-4af1-90fa-85fb0ffe3b23)
 
 Reboot + log in as
+> Пока перезагружается, можно на НА BR-SRV скачать: apt install -y docker.io docker-compose
 ```
 Administrator
 P@ssw0rd
@@ -94,6 +100,7 @@ P@ssw0rd
 ```
 apt-get install -y admc
 ```
+> Пока качается admc, можно на HQ-SRV: apt install nfs-kernel-server -y
 ```
 admc
 ```
@@ -387,6 +394,9 @@ systemctl enable --now chrony
 ```
 systemctl restart chronyd
 ```
+
+> При заходе на HQ-SRV скачиваем: apt install -y git
+
 ## HQ-CLI
 
 Переходим в терминал >> su
