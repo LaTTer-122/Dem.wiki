@@ -449,12 +449,25 @@ systemctl restart sshd
 ## BR-SRV
 ```
 apt install –y docker.io docker.compose
+```
+```
 systemctl enable --now docker.service
+```
+```
 apt install dos2unix -y
+```
+```
 cd ~/
+```
+```
 curl -O https://raw.githubusercontent.com/4bobus/laba/main/files/wiki.yml
+```
+```
 dos2unix ~/wiki.yml
+```
+
 Проверяем его наличие:
+```
 nano ~/wiki.yml
 ```
 
@@ -496,7 +509,11 @@ volumes:
 
 ```
 apt install -y mariadb-*
+```
+```
 docker volume create dbvolume
+```
+```
 docker-compose -f wiki.yml up -d 
 ```
 Результат должен быть таким
@@ -504,7 +521,7 @@ docker-compose -f wiki.yml up -d
 ![изображение](https://github.com/user-attachments/assets/6fc7bea3-1449-45fe-a6a7-d22d3d26a048)
 
 ## HQ-CLI
-терминал >> su
+Терминал >> su
 
 ```
 nano /etc/hosts
@@ -557,10 +574,12 @@ http://mediawiki.au-team.irpo:8080/
 
 ![изображение](https://github.com/user-attachments/assets/b43780b5-6644-42f1-8109-41a8ad560cbb)
 
-Временно обратно меняем порт на 22 и закаменчиваем наши настройки в 
+Меняем порт на 22 на HQ-CLI, если он до этого был сменен и закомменчиваем наши настройки, если они тоже были:
+
+Терминал >> su 
 
 ```
-/etc/openssh/sshd_config 
+nano /etc/openssh/sshd_config 
 ```
 
 ![изображение](https://github.com/user-attachments/assets/f2103323-4583-42f4-9bb2-ed769b39d39d)
@@ -571,7 +590,6 @@ http://mediawiki.au-team.irpo:8080/
 systemctl restart sshd
 ```
 
-После переброса файла(следующий шаг), меняем в ssh все как было
 
 ## BR-SRV
 Перекидываем файл с HQ-CLI на BR-SRV
@@ -593,6 +611,8 @@ nano ~/wiki.yml
 
 ```
 docker-compose -f wiki.yml stop
+```
+```
 docker-compose -f wiki.yml up -d 
 ```
 Результат должен быть таким
