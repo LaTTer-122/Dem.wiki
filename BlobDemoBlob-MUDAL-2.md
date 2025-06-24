@@ -80,6 +80,9 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
 apt-get update && apt-get install -y task-auth-ad-sssd
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ![image](https://github.com/user-attachments/assets/6e5977f9-42fa-4ff7-a557-b1022e649164)
 
 ![image](https://github.com/user-attachments/assets/c86796e6-de02-4001-a782-fa8965df287e)
@@ -237,6 +240,9 @@ lsblk
 ```
 apt update && apt install -y mdadm
 ```
+
+> Должен был быть установлен в рекомендациях
+
 Следующая строка меняется в соответствии от того, как встали диски. То есть, если они встали, как на скриншоте выше, то она выглядит так:
 ```
 mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
@@ -300,6 +306,9 @@ mount -a
 ```
 apt install -y nfs-kernel-server
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ```
 mkdir –p /raid5/nfs          
 ```
