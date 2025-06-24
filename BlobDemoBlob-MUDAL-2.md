@@ -330,6 +330,8 @@ nano /etc/chrony/chrony.conf
 
 ```
 systemctl enable --now chrony 
+```
+```
 systemctl restart chronyd
 ```
 
@@ -337,12 +339,16 @@ systemctl restart chronyd
 
 ```
 apt install -y chrony
+```
+```
 nano /etc/chrony/chrony.conf
 ```
 ![изображение](https://github.com/user-attachments/assets/8f04d9d8-b0d4-4121-8165-f7006dd36d12)
 
 ```
 systemctl enable --now chrony 
+```
+```
 systemctl restart chronyd
 ```
 ## HQ-CLI
@@ -351,6 +357,8 @@ systemctl restart chronyd
 
 ```
 apt-get install -y chrony
+```
+```
 nano /etc/chrony.conf
 ```
 ![изображение](https://github.com/user-attachments/assets/4e9a94b1-5baf-4b8e-a2dc-d05639beadbf)
