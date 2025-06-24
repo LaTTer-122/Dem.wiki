@@ -1,4 +1,4 @@
-## BlobDemoBlob MUDAL 3
+#BlobDemoBlob MUDAL 3
 # 3. Перенастройка IP-туннеля  
 ## HQ-RTR
 ```
@@ -34,6 +34,7 @@ nano /etc/ipsec.secrets
 nano /etc/strongswan.d/charon.conf
 ```
 Ориентируемся по строке half_open_timeout и ищем install_routes. Должно быть раскоменчено и стоять no как на скрине ниже.
+
 Можно по другому: жмакаем ctrl+q и вписываем install_routes , жмем enter и умный nano сам находит строку 
 
 ![изображение](https://github.com/user-attachments/assets/642d6473-e365-4ca8-b09d-96909db892fd)
@@ -47,6 +48,8 @@ ipsec restart
 ## BR-RTR
 ```
 apt install -y strongswan
+```
+```
 nano /etc/ipsec.conf
 ```
 ```
@@ -76,6 +79,7 @@ nano /etc/strongswan.d/charon.conf
 ```
 
 Ориентируемся по строке half_open_timeout и ищем install_routes. Должно быть раскоменчено и стоять no как на скрине ниже.
+
 Можно по другому: жмакаем ctrl+q и вписываем install_routes , жмем enter и умный nano сам находит строку
 
 ![изображение](https://github.com/user-attachments/assets/5129f0ff-ab3c-44f1-84ef-f70170bd6f70)
@@ -83,7 +87,11 @@ nano /etc/strongswan.d/charon.conf
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 ```
 ipsec restart 
+```
+```
 apt install -y tcpdump
+```
+```
 tcpdump -i ens18 -n -p esp 
 ```
 ## HQ-RTR Checking
@@ -98,7 +106,7 @@ ping 192.168.200.2
 ![изображение](https://github.com/user-attachments/assets/70d96ed0-1151-4c54-85f6-324399af2314)
 
 # 4. Настройка межсетевого экрана между HQ-RTR и BR-RTR
-## HQ-RTR Strashilko
+## HQ-RTR 
 ```
 nano /etc/nftables.conf
 ```
@@ -147,9 +155,11 @@ table inet filter {
 Применяем и рестартим:
 ```
 systemctl restart nftables
+```
+```
 /etc/nftables.conf
 ```
-## BR-RTR Strashilko
+## BR-RTR 
 ```
 nano /etc/nftables.conf
 ```
@@ -198,9 +208,11 @@ table inet filter {
 systemctl restart nftables
 /etc/nftables.conf
 ```
-## HQ-RTR Strashilko-Check
+## HQ-RTR 
 Проверяем правильность настройки:
-***ipsec status***
+```
+ipsec status
+```
 Должно выйти что-то такое:
 
 ![изображение](https://github.com/user-attachments/assets/b84d23c0-7ce7-4fb7-82aa-c7176f2315a2)
@@ -209,7 +221,7 @@ systemctl restart nftables
 
 ![изображение](https://github.com/user-attachments/assets/1a03ddff-9c1a-40eb-a0be-29b28d05edf3)
 
-## HQ-CLI Strashilko
+## HQ-CLI 
 
 Терминал >> su
 ping 192.168.200.2
@@ -221,7 +233,7 @@ ping 192.168.200.2
 
 
 # 6. Логирование rsyslog
-## HQ-SRV Rysya {Руся}
+## HQ-SRV 
 ```
 apt install -y rsyslog
 nano /etc/rsyslog.conf
@@ -242,12 +254,16 @@ $template RemoteLogs, "/opt/%HOSTNAME%/rsyslog.txt"
 Включаем и перезапускаем rsyslog:
 ```
 systemctl enable rsyslog
+```
+```
 systemctl restart rsyslog
 ```
 
-# HQ-RTR Rysya
+# HQ-RTR 
 ```
 apt install -y rsyslog
+```
+```
 nano /etc/rsyslog.conf
 ```
 Начало приводим к такому виду:
@@ -265,9 +281,11 @@ nano /etc/rsyslog.conf
 Выходим, запускаем и рестартим:
 ```
 systemctl enable rsyslog
+```
+```
 systemctl restart rsyslog
 ```
-## BR-RTR Rysya
+## BR-RTR 
 ```
 apt install -y rsyslog
 nano /etc/rsyslog.conf
@@ -317,12 +335,20 @@ ls /opt/
 ![изображение](https://github.com/user-attachments/assets/ed4d2d4d-5aa9-437b-bc68-02b96481e419)
 
 Вписываем следующие строки:
+```
 logger -p user.info "Test info"
+```
+```
 logger -p user.warning "Test warning"
+```
+```
 logger -p user.error "Test error"
+```
 Проверяем:
 У меня плохой скрин, так что хз какая команда, скорее всего:
+```
 tail /opt/hq-srv/rsyslog.txt
+```
 
 ![изображение](https://github.com/user-attachments/assets/fca0d1b2-56d6-4f36-b876-6e08c571d236)
 
@@ -377,12 +403,20 @@ mkdir /etc/ansible/PC_INFO
 ```
 ```
 apt install dos2unix -y
+```
+```
 cd /etc/ansible
+```
+```
 curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/inventory.yml
+```
+```
 dos2unix /etc/ansible/inventory.yml
 ```
 Далее заходим в пустой конфиг для инвертаризации, который нужно заполнить:
+```
 nano /etc/ansible/inventory.yml
+```
 
 И вписываем это:
 ```
@@ -420,7 +454,11 @@ ansible-playbook /etc/ansible/inventory.yml
 
 ```
 ls -la /etc/ansible/PC_INFO
+```
+```
 cat /etc/ansible/PC_INFO/hq-cli.yml
+```
+```
 cat /etc/ansible/PC_INFO/hq-srv.yml
 ```
 Результаты должны быть такими:
@@ -430,11 +468,12 @@ cat /etc/ansible/PC_INFO/hq-srv.yml
 # 9. Механизм резервного копирования конфигурации для машин HQ-RTR и BR-RTR, через Ansible
 ##  BR-SRV
 Необходимо, чтобы на HQ-RTR и BR-RTR обязательно был установлен sudo. По идее, он там и так должен быть, но на всякий случай:
-```
-{Потрясающе, тутор на судо}
 HQ-RTR
+```
 apt install -y sudo
+```
 BR-RTR
+```
 apt install -y sudo
 ```
 ## BR-SRV
@@ -444,12 +483,21 @@ mkdir /etc/ansible/NETWORK_INFO
 ```
 ```
 apt install dos2unix -y
-cd /etc/ansible
-curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/backup.yml
-dos2unix /etc/ansible/backup.yml
-И проверяем конфиг
 ```
-Далее заходим в сам пустой конфиг /etc/ansible/backup.yml:
+```
+cd /etc/ansible
+```
+```
+curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/backup.yml
+```
+```
+dos2unix /etc/ansible/backup.yml
+```
+
+И проверяем конфиг
+
+Далее заходим в сам пустой конфиг 
+
 ```
 nano /etc/ansible/backup.yml
 ```
@@ -507,7 +555,11 @@ ansible-playbook /etc/ansible/backup.yml
 Проверяем наличие созданных отчетов:
 ```
 ls -la /etc/ansible/NETWORK_INFO
+```
+```
 ls -la /etc/ansible/NETWORK_INFO/HQ-RTR
+```
+```
 ls -la /etc/ansible/NETWORK_INFO/BR-RTR
 ```
 Должно выйти что-то подобное
@@ -518,8 +570,14 @@ ls -la /etc/ansible/NETWORK_INFO/BR-RTR
 
 ```
 cat /etc/ansible/NETWORK_INFO/HQ-RTR/interfaces
+```
+```
 cat /etc/ansible/NETWORK_INFO/HQ-RTR/iptablesRules
+```
+```
 cat /etc/ansible/NETWORK_INFO/BR-RTR/interfaces
+```
+```
 cat /etc/ansible/NETWORK_INFO/BR-RTR/iptablesRules
 ```
 Результаты должны быть подобными:
