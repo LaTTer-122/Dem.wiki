@@ -4,7 +4,7 @@
 !!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
 
 ```
-apt update && apt install samba* krb5* winbind smbclient
+apt update && apt install -y samba* krb5* winbind smbclient
 ```
 
 > РЕКОМЕНДАЦИЯ пока устанавливается самба: 
