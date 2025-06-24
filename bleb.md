@@ -238,9 +238,22 @@ BR-RTR
 ![изображение](https://github.com/user-attachments/assets/a17d0b45-f57b-41dd-a2a9-d0ace67c3b23)
 
 ### На сервере HQ-SRV реализуйте мониторинг устройств с помощью открытого программного обеспечения  
- пока не готово
 
-{*gigalan*}
+Данные сервера Zabbix:
+
+![image](https://github.com/user-attachments/assets/4e1a47fd-835b-4188-a8c6-352bad9987e7)
+
+Данные пользователя:
+
+![image](https://github.com/user-attachments/assets/ffaf49fb-4125-481f-96dc-c6bc2e4b1ffc)
+
+Рабочий интерфейс:
+
+![image](https://github.com/user-attachments/assets/d7f4e06e-160d-4565-9e1f-ba2bf0734ef3)
+
+С отчетом все.
+
+
 # Вариации VLAN  
 HQ-RTR  
 net1 ведет к HQ-SRV, выставляем влан 10:  
