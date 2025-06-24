@@ -221,6 +221,13 @@ apt update && apt install mdadm
 ```
 mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
 ```
+
+**_!!ATTENTION!! данный скриншот mdadm'а нужно отобразить в отчете !!ATTENTION!!_**
+
+![image](https://github.com/user-attachments/assets/35427457-8fa5-4838-8d83-3e53dc965255)
+
+**_!!ATTENTION!! данный скриншот mdadm'а нужно отобразить в отчете !!ATTENTION!!_**
+
 Далее проверяем командой
 ```
 lsblk
@@ -239,8 +246,10 @@ mdadm --detail --scan | tee -a /etc/mdadm.conf
 ```
 Создайте раздел и отформатируйте его в ext4
 ```
-Mkfs.ext4 /dev/md0
+mkfs.ext4 /dev/md0
 ```
+![image](https://github.com/user-attachments/assets/14994e7f-6e6e-43ce-89a4-5704abf4fa24)
+
 Создайте точку монтирования и настройте автоматическое монтирование в /etc/fstab
 ```
 mkdir -p /raid5 
@@ -260,6 +269,13 @@ systemctl daemon-reload
 ```
 mount -a 
 ```
+
+**_!!ATTENTION!! данный скриншот mdadm'а нужно отобразить в отчете !!ATTENTION!!_**
+
+![image](https://github.com/user-attachments/assets/71686475-4e0a-4897-9023-122918b8b2d3)
+
+**_!!ATTENTION!! данный скриншот mdadm'а нужно отобразить в отчете !!ATTENTION!!_**
+
 Устанавливаем и настраиваем nfs-kernel-server:
 ```
 apt install -y nfs-kernel-server
@@ -289,7 +305,7 @@ systemctl restart nfs-kernel-server
 
 **ЖЕЛАТЕЛЬНО НЕ ПЕРЕЗАГРУЖАТЬ HQ-SRV**
 
-При его перезагрузке или неправильной настройке RAID, диски ломаются и вместо md0 появляется md127. Если это произошло, вот команда, которая все фиксит
+При его перезагрузке или неправильной настройке RAID, диски ломаются и вместо md0 появляется md127. Если это произошло, вот команда, которая все фиксит:
 ```
 update-initramfs –u
 ```
@@ -303,8 +319,11 @@ mkdir -p /mnt/nfs
 ```
 nano /etc/fstab
 ```
+**_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
+
 ![изображение](https://github.com/user-attachments/assets/7886c228-a5b8-4617-a0bf-2db3569b46d0)
 
+**_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
 
 
 ```
@@ -312,9 +331,13 @@ mount -a
 ```
 Lets check
 
+**_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
+
 ![изображение](https://github.com/user-attachments/assets/74cf6094-6760-45ff-9626-62971bf21577)
 
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+**_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
+
+
 
 # 3. CHRONY 
 ## HQ-RTR
