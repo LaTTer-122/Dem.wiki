@@ -126,7 +126,9 @@ nano /etc/krb5.conf
 
 Терминал >> su  
 
+```
 %hq ALL=(ALL) NOPASSWD: /bin/cat, /bin/grep, /usr/bin/id  
+```
 
 Не работет? Ну и ладно
 
@@ -209,15 +211,18 @@ chmod +x /opt/import__users.sh
 
 Результат должен быть подобным.
 
-![image](https://github.com/user-attachments/assets/54f8bcc4-c350-4dbc-89df-96307f67168f)
+![image](https://github.com/user-attachments/assets/086877f5-906f-44c8-b6ce-d486c5ab3684)
 
 Ребутаем машину и вписываем lsblk для проверки вставших дисков.
+```
+lsblk
+```
 
 ![image](https://github.com/user-attachments/assets/53572307-15b8-46d9-8854-9ebe699a3441)
 
 
 ```
-apt update && apt install mdadm
+apt update && apt install -y mdadm
 ```
 Следующая строка меняется в соответствии от того, как встали диски. То есть, если они встали, как на скриншоте выше, то она выглядит так:
 ```
@@ -396,6 +401,10 @@ systemct restart chronyd
 
 Можно проверить работоспособность chrony командой chronyc clients. (хз почему br-rtr определяется как адрес туннеля)
 
+```
+chronyc clients
+```
+
 ![изображение](https://github.com/user-attachments/assets/333b1693-1709-4445-8ce2-7ebb3d6e327f)
 
 
@@ -432,6 +441,8 @@ HQ-RTR ansible_host=hq-rtr.au-team.irpo
 [br]
 BR-RTR ansible_host=br-rtr.au-team.irpo
 ```
+![image](https://github.com/user-attachments/assets/2baa12aa-d77e-4397-bb3d-2079f4dac56b)
+
 ```
 ssh-keygen -t rsa -b 2048
 ```
