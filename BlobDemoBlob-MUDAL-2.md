@@ -8,8 +8,10 @@ apt update && apt install samba* krb5* winbind smbclient
 ```
 
 > РЕКОМЕНДАЦИЯ пока устанавливается самба: НА CLI: apt-get update && apt-get install -y task-auth-ad-sssd 
-НА CLI: apt-get install -y openssh-server && systemctl restart sshd.
+НА CLI: настроить порт 22 в ssh и systemctl restart sshd.
 НА HQ-SRV: apt update && apt install mdadm -y
+
+
 Во время установки будут синие экраны, ввести нужно следующее:
 
 AU-TEAM.IRPO
