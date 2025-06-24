@@ -241,8 +241,82 @@ ping 192.168.200.2
 Все.
 
 # 5. Принт-сервер на HQ-SRV
-Пока настройка неправильная, надеюсь скоро поправлю
+> Настройка скорее всего неправильная. Так что советовал бы сначала 6, 8 и 9, затем 7 и если останется время, то это.
+№№ HQ-SRV
 
+```
+apt install -y cups cups-pdf
+```
+
+Добавляем в автозагрузку:
+
+```
+systemctl enable –now cups
+```
+
+Редактируем файл
+
+```
+nano /etc/cups/cupsd.pdf
+```
+
+![image](https://github.com/user-attachments/assets/5c0f19f5-acb9-4a9c-b1bf-f4a8402ab7c4)
+
+![image](https://github.com/user-attachments/assets/d53a7467-3561-486f-b436-fc317b32d56a)
+
+> Во всех блоках Location необходимо добавить строку Allow all, как на скриншоте
+
+Рестартим cups:
+
+```
+systemctl restart cups
+```
+
+## HQ_CLI
+
+```
+apt-get install cups cups-pdf -y
+```
+
+Вводим:
+
+![image](https://github.com/user-attachments/assets/5daf4448-b589-46ad-8ce8-3841e3b2ceb3)
+
+```
+lpadmin -p CUPS -E -v ipp://hq-srv.au-team.irpo:631/printers/PDF -m everywhere
+```
+
+```
+lpoptions -d CUPS
+```
+
+![image](https://github.com/user-attachments/assets/efd437a5-abb7-4aa3-aed6-9a2f172253e4)
+
+> По идееЮ cups должен быть успешно подключен
+
+```
+lpadmin -x Cups-PDF
+```
+
+```
+lpstat -p
+```
+
+![image](https://github.com/user-attachments/assets/9e0cbb7d-1952-476e-8823-03680f7c937b)
+
+Теперь у нас остался один принтер. Проверим его работу. Откроем любой текстовый документ и попробуем его распечатать.
+
+![image](https://github.com/user-attachments/assets/6c27de0a-c6b9-4149-b746-627f9b3a230f)
+
+Перейдем в веб-интерфейс CUPS по адресу 
+
+https://hq-srv.au-team.irpo:631/
+
+* Вкладка Принтеры
+* Выбираем наш принтер.
+* Жмем кнопку Показать все задания
+
+> Если хоть что-то заработает, то успех
 
 # 6. Логирование rsyslog
 ## HQ-SRV 
