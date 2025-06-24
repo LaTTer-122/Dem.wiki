@@ -8,7 +8,7 @@ nano /etc/network/interfaces
 ```
 auto ens18
 iface ens18 inet static
-address 172.16.4.2/28
+address 172.16.4.2/28   
 gateway 172.16.4.1
 
 auto ens19
