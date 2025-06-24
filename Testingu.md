@@ -7,3 +7,17 @@
 | ------------- | ------------- |
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
+
+<details>
+<Summary> Sosal? </summary>
+
+```mermaid
+graph TD;
+    Sosal?-->Da;
+    Sosal?-->Net;
+    Net-->PidoraOtvet;
+    Da-->Pizda;
+```
+
+</details>
+
