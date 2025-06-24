@@ -438,6 +438,9 @@ chronyc clients
 ```
 apt install -y ansible
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ```
 mkdir -p /etc/ansible
 ```
@@ -514,6 +517,9 @@ systemctl restart sshd
 ```
 apt install –y docker.io docker.compose
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ```
 systemctl enable --now docker.service
 ```
@@ -811,9 +817,15 @@ mysql
 ```
 apt install -y git
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ```
 git clone git://git.moodle.org/moodle.git
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ```
 cd moodle
 ```
