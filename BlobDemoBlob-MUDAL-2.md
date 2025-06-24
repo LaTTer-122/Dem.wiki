@@ -243,10 +243,10 @@ Mkfs.ext4 /dev/md0
 ```
 Создайте точку монтирования и настройте автоматическое монтирование в /etc/fstab
 ```
-mkdir -p /raid5 {0}
+mkdir -p /raid5 
 ```
 ```
-echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab  {0}
+echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab  
 ```
 Монтируем файловую систему
 ```
