@@ -1,8 +1,11 @@
-#BlobDemoBlob MUDAL 3
+# BlobDemoBlob MUDAL 3
+1 и 2 задания не делаются
 # 3. Перенастройка IP-туннеля  
 ## HQ-RTR
 ```
 apt install -y strongswan
+```
+```
 nano /etc/ipsec.conf
 ```
 ```
@@ -24,7 +27,9 @@ nano /etc/ipsec.secrets
 ```
 
 Вписываем в конец:
-***172.16.4.2 172.16.5.2 : PSK “123qweR%”***
+```
+172.16.4.2 172.16.5.2 : PSK “123qweR%”
+```
 
 ![изображение](https://github.com/user-attachments/assets/1b82c36c-7630-4474-90e5-943acc901a3c)
 
