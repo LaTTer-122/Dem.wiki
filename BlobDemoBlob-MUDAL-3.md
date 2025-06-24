@@ -100,7 +100,9 @@ tcpdump -i ens18 -n -p esp
 ```
 ## HQ-RTR Checking
 Проверяем
+```
 ping 192.168.200.2 
+```
 
 ![изображение](https://github.com/user-attachments/assets/164bfc8d-9dcd-40c4-b5cc-b157151816e7)
 
@@ -210,6 +212,8 @@ table inet filter {
 Применяем и рестартим:
 ```
 systemctl restart nftables
+```
+```
 /etc/nftables.conf
 ```
 ## HQ-RTR 
@@ -228,7 +232,9 @@ ipsec status
 ## HQ-CLI 
 
 Терминал >> su
+```
 ping 192.168.200.2
+```
 
 Должно пинговаться.
 
@@ -293,6 +299,7 @@ systemctl enable rsyslog
 ```
 systemctl restart rsyslog
 ```
+
 ## BR-RTR 
 ```
 apt install -y rsyslog
@@ -332,6 +339,10 @@ nano /etc/rsyslog.conf
 ![изображение](https://github.com/user-attachments/assets/53aff8de-7f8a-4564-b6b3-acc5599f40ad)
 
 Переходим в самый низ конфига ctrl+end и вписываем это:
+
+```
+*.warning @@192.168.100.2:514
+```
 
 ![изображение](https://github.com/user-attachments/assets/d1b73066-041b-4f07-8e3e-c9d75db9c88c)
 
@@ -398,13 +409,16 @@ nano /etc/logrotate.d/rsyslog
 # 8. Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
 ## HQ-SRV  
 Возвращаем sshuser’а в конфиге ssh, если вы меняли.
+```
 nano /etc/ssh/sshd_config
+```
 Переходим в конец конфига ctrl+end и переписываем AllowUsers sshuser:
 
 ![изображение](https://github.com/user-attachments/assets/dd924430-06b2-40f0-993d-32b6429d4df9)
 
-systemctl restart sshuser
-Точно также должно быть и на HQ-CLI
+```
+systemctl restart sshd
+```
 
 ## BR-SRV
 Проверяем ansible:
@@ -415,6 +429,7 @@ ansible all -m ping
 ![изображение](https://github.com/user-attachments/assets/76dfb4be-666d-468b-af53-ac3fdfc2b7c3)
 
 Если есть красные, их нужно пофиксить.
+
 Создаем папку:
 ```
 mkdir /etc/ansible/PC_INFO
@@ -468,6 +483,7 @@ ansible-playbook /etc/ansible/inventory.yml
 ![изображение](https://github.com/user-attachments/assets/25cdefaa-2b93-433f-b2c6-4aad8c975aed)
 
 Если он не такой, скорее всего проблема в конфиге ansibl’а еще из второго модуля.
+
 Проверим наличие и содержимое, созданных отчетов:
 
 ```
@@ -484,13 +500,12 @@ cat /etc/ansible/PC_INFO/hq-srv.yml
 ![изображение](https://github.com/user-attachments/assets/98e4038e-58b9-45ac-9c1e-1c2eb5463436)
 
 # 9. Механизм резервного копирования конфигурации для машин HQ-RTR и BR-RTR, через Ansible
-##  BR-SRV
 Необходимо, чтобы на HQ-RTR и BR-RTR обязательно был установлен sudo. По идее, он там и так должен быть, но на всякий случай:
-HQ-RTR
+## HQ-RTR
 ```
 apt install -y sudo
 ```
-BR-RTR
+## BR-RTR
 ```
 apt install -y sudo
 ```
