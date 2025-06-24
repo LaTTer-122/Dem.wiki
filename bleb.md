@@ -237,8 +237,8 @@ BR-RTR
  пока не готово
 
 {*gigalan*}
-# Vlan  
-## HQ-RTR  
+# Вариации VLAN  
+HQ-RTR  
 net1 ведет к HQ-SRV, выставляем влан 10:  
 
 ![изображение](https://github.com/user-attachments/assets/4537edb5-404e-4ce2-8791-f23501cdfb7d)
@@ -247,12 +247,12 @@ net2 ведет к HQ-CLI, выставляем влан 20
 
 ![изображение](https://github.com/user-attachments/assets/6caa68ec-9dc3-4411-896c-70911c46f448)
 
-## HQ-SRV  
+HQ-SRV  
 Тут только 1 network device и он должен быть в 10 влане  
 
 ![изображение](https://github.com/user-attachments/assets/b9549374-b69e-4363-b3b8-b4d196c960e5)
 
-## HQ-CLI  
+HQ-CLI  
 Тут тоже всего 1 network device и он должен быть в 20 влане
 
 ![изображение](https://github.com/user-attachments/assets/6c29d72a-3289-417c-a099-98692b26c152)
