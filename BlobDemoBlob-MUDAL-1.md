@@ -105,6 +105,7 @@ systemctl restart frr
 ```
 systemctl enable --now frr
 ```
+> Можно сразу установить: apt update && apt install -y isc-dhcp-server 
 
 
 
@@ -265,6 +266,7 @@ echo "Authorized access only" > /etc/issue.net
 ```
 systemctl restart sshd
 ```
+> Можно сразу установить: apt update && apt install -y dnsmasq
 
 
 
@@ -344,6 +346,9 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
 apt install isc-dhcp-server
 ```
+
+> Должен быть установлен
+
 ```
 nano /etc/init.d/isc-dhcp-server
 ```
@@ -385,6 +390,8 @@ systemctl restart isc-dhcp-server.service
 ```
 apt update && apt install -y dnsmasq
 ```
+
+> Должен быть установлен
 
 ```
 nano /etc/dnsmasq.conf
