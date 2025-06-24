@@ -1,4 +1,4 @@
-# ПРЕДИСЛОВИЕ
+``# ПРЕДИСЛОВИЕ
 
 Эта статья должна открываться первой, в ней описаны вланы, ip-адреса и создание отчета
 
@@ -178,23 +178,28 @@ BR-RTR
 
 ## 2 МОДУЛЬ
 ### Файловое хранилище
-Создаем массив RAID 5:
+Сервер сетевой файловой системы (NFS):
 
-![изображение](https://github.com/user-attachments/assets/bae36f9f-32b3-4d8a-919f-98bc5f0033e2)
+![image](https://github.com/user-attachments/assets/9f6fcc2e-8ffa-492e-b520-a893332728c8)
 
-Успешное монтирование файловой системы:
+Директория общего доступа:
 
-![изображение](https://github.com/user-attachments/assets/83f795db-9376-40b5-a6f6-eafe0749f990)
+![image](https://github.com/user-attachments/assets/4f210d6f-7a04-4a0e-8495-f71ac3c4b4e6)
 
-Настройка автомонтирования на HQ-CLI:
+Права доступа для общей папки:
 
-![изображение](https://github.com/user-attachments/assets/68622551-a0ee-49ad-a2d4-aae4c2388d4c)
+![image](https://github.com/user-attachments/assets/f2fc6d65-0187-44a7-83f0-587d85b25c69)
 
-Проверка успешного подключения:
+Экспорт NFS:
 
-![изображение](https://github.com/user-attachments/assets/7cd7b15a-bada-4596-9758-1cddc911a467)
+![image](https://github.com/user-attachments/assets/de134351-5f92-446a-8bd3-dc4180e1be62)
 
-### Cервис moodle на сервере HQ-SRV:
+Применение изменений в конфигурации NFS:
+
+![image](https://github.com/user-attachments/assets/d210db60-e8ef-4bd6-a34c-dde45b457a38)
+
+
+### Развертывание приложений в DOCKER
 Конфигурационный файл веб-сервера Apache
 
 ![изображение](https://github.com/user-attachments/assets/27a41b47-79de-4d54-890d-ceb43a0f353c)
