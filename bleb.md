@@ -20,7 +20,7 @@ https://github.com/4bobus/laba/blob/2ffa02f13e98c4a8ac716e8e08e0b6cf1ac3b2f7/%D0
 Заходим на стенды:
 1 модуль 
 учетка – m1                          // без пробелов
-пароль – module1              // без пробелов
+пароль – module1                     // без пробелов
 ```
 
 ![изображение](https://github.com/user-attachments/assets/08372af6-b934-473e-b0a3-ee48791bf4a5)
@@ -28,7 +28,7 @@ https://github.com/4bobus/laba/blob/2ffa02f13e98c4a8ac716e8e08e0b6cf1ac3b2f7/%D0
 ```
 2 модуль
 учетка – m2                          // без пробелов
-пароль – module2              // без пробелов
+пароль – module2                     // без пробелов
 ```
 
 ![изображение](https://github.com/user-attachments/assets/5a7a7f45-9089-442e-ab98-99907835a0f9)
