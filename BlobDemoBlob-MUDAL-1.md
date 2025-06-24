@@ -35,12 +35,10 @@ systemctl restart networking
 ``` 
 nano /etc/sysctl.conf
 ```
-
-
-![изображение](https://github.com/user-attachments/assets/ccb477ba-3576-4c1e-9f8e-c698072e39b3)
+![image](https://github.com/user-attachments/assets/58cd91b9-df68-43f9-955a-053939197f72)
 
 ```
-Sysctl -p
+sysctl -p
 ```
 ```
 nano /etc/nftables.conf
