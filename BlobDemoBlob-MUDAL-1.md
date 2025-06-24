@@ -167,6 +167,7 @@ systemctk restart frr
 ```
 vtysh
 ```
+
 ![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
 
 ![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
@@ -195,9 +196,6 @@ gateway 192.168.100.1
 ```
 systemctl restart networking
 ```
-### {VT}  
-
-![изображение](https://github.com/user-attachments/assets/a83921af-0fca-4c53-8620-76a5f9dca429)
 
 
 ```
@@ -229,9 +227,6 @@ gateway 192.168.200.1
 ```
 systemctl restart networking
 ```
-### {VT}  
-
-![изображение](https://github.com/user-attachments/assets/3dd49902-cdc5-438f-b190-3dda9c9d7fc6)  
 
 
 ```
@@ -247,8 +242,7 @@ ping 192.168.100.1
 ```
 Также для проверки туннеля
 
-### HQ-SRV(RTR?) SSH
-{3015}
+### HQ-SRV SSH
 
 ```
 nano /etc/ssh/sshd_config
@@ -258,13 +252,13 @@ nano /etc/ssh/sshd_config
 ![image](https://github.com/user-attachments/assets/164dd5ba-d2d4-42ad-976d-af1c150c68b5)
 
 ```
-echo "Auth acces-niggas only" > /etc/issue.net
+echo "Authorized access only" > /etc/issue.net
 ```
 ```
 systemctl restart sshd
 ```
 
-## HQ-CLI SSH
+## HQ-CLI
 
 Заходим в терминал >> su
 
@@ -274,10 +268,9 @@ timedatectl set-timezone Asia/Yekaterinburg
 ```
 hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
-ОБЯЗАТЕЛЬНО СТОПАЕМ И ПЕРЕЗАПУСКАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
+ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
 
 ### BR-SRV SSH
-{3015}
 ```
 nano /etc/ssh/sshd_config
 ```
@@ -287,7 +280,7 @@ nano /etc/ssh/sshd_config
 ![изображение](https://github.com/user-attachments/assets/45943d45-e3eb-4ee2-8894-e11a9afd9d84)
 
 ```
-echo "Auth acces-niggas only" > /etc/issue.net
+echo "Authorized access only" > /etc/issue.net
 systemctl restart sshd
 ```
 
