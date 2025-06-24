@@ -47,6 +47,7 @@ samba-tool domain provision
 
 Когда установится - ребутаем машину
 
+Проверяем:
 ```
 samba-tool domain info 127.0.0.1
 ```
@@ -132,6 +133,7 @@ nano /etc/krb5.conf
 Выполните импорт пользователей из файла users.csv. Файл будет располагаться на виртуальной машине BR-SRV в папке /opt  
 
 ## BR-SRV  
+Если Курл будет работать:
 ```
 apt install -y dos2unix
 ```
@@ -405,6 +407,7 @@ apt install -y ansible
 ```
 mkdir -p /etc/ansible
 ```
+Если Курл будет работать:
 ```
 apt install dos2unix -y
 ```
@@ -476,6 +479,7 @@ apt install –y docker.io docker.compose
 ```
 systemctl enable --now docker.service
 ```
+Если Курл будет работать:
 ```
 apt install dos2unix -y
 ```
@@ -918,6 +922,7 @@ systemctl start nginx
 ```
 systemctl enable nginx
 ```
+Если Курл будет работать:
 ```
 apt install dos2unix -y
 ```
