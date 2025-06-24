@@ -378,11 +378,23 @@ systemct restart chronyd
 ## BR-SRV
 ```
 apt install -y ansible
+```
+```
 mkdir -p /etc/ansible
+```
+```
 apt install dos2unix -y
+```
+```
 cd /etc/ansible
+```
+```
 curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/hosts.file
+```
+```
 dos2unix /etc/ansible/hosts.file
+```
+```
 nano /etc/ansible/hosts
 ```
 ```
@@ -403,7 +415,7 @@ ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo                                 
 ssh-copy-id hq-cli.au-team.irpo                                                  // пароль P@ssw0rd  
 ssh-copy-id br-rtr.au-team.irpo                                                  // пароль toor
 ```
-проверяем
+Проверяем
 
 ![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
 
