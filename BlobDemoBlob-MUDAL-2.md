@@ -831,11 +831,13 @@ nano /etc/apache2/sites-available/moodle.conf
         </Directory>
 </VirtualHost>
 ```
-(вот бл. если бы не нашли ошибку в коде то был бы пздц)
+
+**_!!ATTENTION!! данный конфиг апаша нужно отобразить в отчете !!ATTENTION!!_**
 
 ![изображение](https://github.com/user-attachments/assets/7a5bcceb-8d61-436e-9eaf-a5fe85f43998)
 
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!  
+**_!!ATTENTION!! данный конфиг апаша нужно отобразить в отчете !!ATTENTION!!_**
+
 Далее создаем символьную ссылку (НЕ зигольную символику)
 ```
 ln -s /etc/apache2/sites-available/moodle.conf /etc/apache2/sites-enabled/
@@ -867,9 +869,12 @@ http://moodle.au-team.irpo/moodle
 
 Заполняем так
 
+**_!!ATTENTION!! данный скрин параметров БД нужно отобразить в отчете !!ATTENTION!!_**
+
 ![изображение](https://github.com/user-attachments/assets/803f6037-f77c-47c5-84d2-c46be4b20757)
 
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!  
+**_!!ATTENTION!! данный скрин параметров БД нужно отобразить в отчете !!ATTENTION!!_**
+
 Продолжаем
 
 ![изображение](https://github.com/user-attachments/assets/61c0ed33-08cd-4e1d-8bfe-9ea4137ffb70)
@@ -884,9 +889,11 @@ http://moodle.au-team.irpo/moodle
 
 В конце нужно обновить информацию в профиле. Снизу одна страница разделена на 2 скриншота.
 
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+**_!!ATTENTION!! данный скрин сведений о пользователе нужно отобразить в отчете !!ATTENTION!!_**
 
 ![изображение](https://github.com/user-attachments/assets/fc5a3c56-5607-4be1-b31c-b40856a71c95)
+
+**_!!ATTENTION!! данный скрин сведений о пользователе нужно отобразить в отчете !!ATTENTION!!_**
 
 ![изображение](https://github.com/user-attachments/assets/52ce8b5a-c86a-49b3-8351-8fa64ddc7597)
 
@@ -976,12 +983,25 @@ systemctl reload nginx
 # 9. Яндекс браузер
 
 ## HQ-CLI
+
 Терминал >> su
+```
 apt-get install -y yandex-browser-stable
+```
+
+**_!!ATTENTION!! данный скрин установки Ябраузер нужно отобразить в отчете !!ATTENTION!!_**
+
+![image](https://github.com/user-attachments/assets/3cea68d7-545d-417b-b1d4-1ee37f0a3529)
+
+**_!!ATTENTION!! данный скрин установки Ябраузер нужно отобразить в отчете !!ATTENTION!!_**
+
+
+
+**_!!ATTENTION!! данный скрин показания Ябраузера нужно отобразить в отчете !!ATTENTION!!_**
 
 ![изображение](https://github.com/user-attachments/assets/ad93f6e0-fbc8-405a-ab4f-0097d7b7d42d)
 
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
+**_!!ATTENTION!! данный скрин показания Ябраузера нужно отобразить в отчете !!ATTENTION!!_**
 
 
 
