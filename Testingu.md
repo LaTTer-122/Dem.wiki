@@ -1,5 +1,6 @@
 | 1st head | 2nd Head  |
-| -------- | test text |
+| --- | --- |
+| --- | teste |
 
 
 | First Header  | Second Header |
