@@ -6,18 +6,31 @@
 ```
 apt update && apt install samba* krb5* winbind smbclient
 ```
-Во время установки будут синие экраны, ввести нужно следующее
+Во время установки будут синие экраны, ввести нужно следующее:
+
+AU-TEAM.IRPO
 
 ![изображение](https://github.com/user-attachments/assets/69eb5489-0d39-4ec2-b848-855d4359adb8)
 
+br-srv
+
 ![изображение](https://github.com/user-attachments/assets/1eb5670b-6c99-4653-93d6-831f373f4a9e)
 
-Скипаем Enter'om
+Следующие экраны скипаем табом и Enter'om
 
+Проверяем имя и вводим domainname:
+```
+hostname
+```
 ```
 domainname au-team.irpo
 ```
+Далее чтобы все заработало нужно удалить докер:
 
+```
+apt remove docker.io -y && ip link delete docker0
+```
+Очищаем конфиги самбы:
 ```
 rm -f /etc/samba/smb.conf
 rm -rf /var/lib/samba/
@@ -29,22 +42,10 @@ samba-tool domain provision
 ```
 ![изображение](https://github.com/user-attachments/assets/3d6420a1-e995-45a6-be00-a299f45510a2)
 
-Стопается - REBOOT MACHINE, 
-```
-AGAIN
-```
-```
-rm -f /etc/samba/smb.conf
-rm -rf /var/lib/samba/
-rm -rf /var/cache/samba/
-mkdir -p /var/lib/samba/sysvol
-```
-```
-samba-tool domain provision
-```
-![image](https://github.com/user-attachments/assets/1ccac0f1-69ee-4f6c-84c3-500980594593)
+Должен быть успех. Если зависает на одном моменте, то ctrl+z , ребутаем и снова вводим samba-tool domain provision .
 
-Устанавливается - Ребутаемо
+
+Когда установится - ребутаем машину
 
 ```
 samba-tool domain info 127.0.0.1
@@ -53,10 +54,16 @@ samba-tool domain info 127.0.0.1
 
 ## HQ-CLI
 
-!!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
+!!ATTENTION!! сделайте снэпшот на всякий случай !!ATTENTION!!
+
+Терминал >> su
+
 
 ```
-hostnamectl set-hostname hq-cli.au-team.irpo
+timedatectl set-timezone Asia/Yekaterinburg
+```
+```
+hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
 ```
 apt-get update && apt-get install -y task-auth-ad-sssd
@@ -76,6 +83,7 @@ Reboot + log in as
 Administrator
 P@ssw0rd
 ```
+Терминал >> su
 ```
 apt-get install -y admc
 ```
@@ -95,15 +103,15 @@ nano /etc/krb5.conf
 
 ![изображение](https://github.com/user-attachments/assets/093b855f-4b1a-43f9-9cf2-ffda65bd79e7)
 
-CREATE 5 USERS
+Создаем 5 юзеров:
 
 ![image](https://github.com/user-attachments/assets/0d65b513-1f9d-460d-b5d2-829aed0b5c31)
 
 ![image](https://github.com/user-attachments/assets/501cc89f-4108-46ae-8d4f-734c6349f545)
 
-![image](https://github.com/user-attachments/assets/f34a581c-5f7a-4061-9dee-79bc0fa0344c)
+Создаем группу и добавляем в нее созданных пользователей:
 
-CREATE GROUP
+![image](https://github.com/user-attachments/assets/f34a581c-5f7a-4061-9dee-79bc0fa0344c)
 
 ![image](https://github.com/user-attachments/assets/d6ee9b2a-f978-408d-bbfc-96c457aad7c3)
 
@@ -119,28 +127,74 @@ CREATE GROUP
 
 %hq ALL=(ALL) NOPASSWD: /bin/cat, /bin/grep, /usr/bin/id  
 
+Не работет? Ну и ладно
+
 Выполните импорт пользователей из файла users.csv. Файл будет располагаться на виртуальной машине BR-SRV в папке /opt  
 
 ## BR-SRV  
 ```
 apt install -y dos2unix
+```
+```
 cd /opt
+```
+```
 curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/import_users.sh
+```
+```
 ls /opt
-dos2unix ~/import_users
+```
+```
+dos2unix ~/import_users.sh
 ```
 
 ![изображение](https://github.com/user-attachments/assets/fd7e9439-0125-4b01-849d-520133da8a43)
 
-Проверяем наличие скрипта:
+Проверяем (или ввводим) наличие скрипта:
 ```
 nano /opt/import_users.sh
 ```
 
+```
+#!/bin/bash
+
+# Path to the CSV file
+CSV_FILE="/opt/Users.csv"
+
+# Check if the CSV file exists
+if [ ! -f "$CSV_FILE" ]; then
+    echo "File $CSV_FILE not found."
+    exit 1
+fi
+
+# Read the CSV file
+while IFS=';' read -r fname lname role phone ou street zip city country password; do
+    # Skip the header
+    if [[ "$fname" == "First Name" ]]; then
+        continue
+    fi
+
+    # Generate username
+    username=$(echo "${fname:0:1}${lname}" | tr '[:upper:]' '[:lower:]')
+
+    # Create OU if it doesn't exist
+    sudo samba-tool ou create "OU=${ou},DC=AU-TEAM,DC=IRPO" --description="${ou} department"
+
+    # Add user
+    echo "Adding user: $username in OU=$ou"
+    sudo samba-tool user add "$username" "$password" --given-name="$fname" --surname="$lname" \
+      --job-title="$role" --telephone-number="$phone" \
+      --userou="OU=$ou"
+done < "$CSV_FILE"
+
+echo "✅ All users added!"
+```
 ![изображение](https://github.com/user-attachments/assets/dd08e76d-edf0-43e6-8522-4239277c5ab4)
 
 ```
 chmod +x /opt/import__users.sh
+```
+```
 /opt/import_users.sh
 ```
 
