@@ -38,7 +38,7 @@ https://github.com/4bobus/laba/blob/2ffa02f13e98c4a8ac716e8e08e0b6cf1ac3b2f7/%D0
 ![изображение](https://github.com/user-attachments/assets/5a7a7f45-9089-442e-ab98-99907835a0f9)
 
 Для 3 модуля отдельной учетки нету :(
-Помянем - LT  
+
 Выходим со стендов:  
 Правый верхний угол >> жмем на m1/2@pve >> жмакаем на Logout
 
