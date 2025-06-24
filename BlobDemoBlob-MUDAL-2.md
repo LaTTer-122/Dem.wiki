@@ -205,8 +205,8 @@ mount -a
 
 ```
 apt install -y nfs-kernel-server
-mkdir –p /raid5/nfs          {0}
-chmod 777 /raid5/nfs/        {0}
+mkdir –p /raid5/nfs          
+chmod 777 /raid5/nfs/        
 nano /etc/exports
 ```
 
@@ -221,7 +221,7 @@ exportfs -ra
 systemctl restart nfs-kernel-server
 ```
 На этом настройка RAID на HQ-SRV завершена. Теперь необходимо знать следующее
-### НЕЛЬЗЯ ПЕРЕЗАГРУЖАТЬ HQ-SRV
+**ЖЕЛАТЕЛЬНО ПЕРЕЗАГРУЖАТЬ HQ-SRV**
 При его перезагрузке или неправильной настройке RAID, диски ломаются и вместо md0 появляется md127. Если это произошло, вот команда, которая все фиксит
 ```
 update-initramfs –u
