@@ -320,6 +320,8 @@ BR-RTR ansible_host=br-rtr.au-team.irpo
 ```
 ```
 ssh-keygen -t rsa -b 2048
+```
+```
 ssh-copy-id hq-rtr.au-team.irpo                                                  // пароль toor
 ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo                                  // пароль P@ssw0rd
 ssh-copy-id hq-cli.au-team.irpo                                                  // пароль P@ssw0rd  
@@ -331,7 +333,7 @@ ssh-copy-id br-rtr.au-team.irpo                                                 
 
 # Настройка SSH для возможности вставлять команды с HQ-CLI
 
-# BR-SRV HQ-SRV
+## BR-SRV HQ-SRV
 
 ```
 nano /etc/ssh/sshd_config
@@ -345,7 +347,7 @@ systemctl restart sshd
 Подобным образом можно поменять конфиг на HQ-SRV и тоже можно будет заходить и на нее.
 **НО не забываем поменять все обратно перед настройкой Ansible и когда будешь заканчивать все демо.**
 
-### HQ-CLI
+## HQ-CLI
 Пароли от всех машин -- toor
 По этой команде можно заходить на машины BR-SRV и HQ-SRV
 
