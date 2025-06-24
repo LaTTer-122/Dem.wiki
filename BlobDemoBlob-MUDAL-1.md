@@ -46,8 +46,6 @@ nano /etc/nftables.conf
 
 ![image](https://github.com/user-attachments/assets/b8973866-eb3e-40e7-9d9a-817ada955b6b)
 
-## {VT}  
-![изображение](https://github.com/user-attachments/assets/cb455e23-f013-4414-b57f-238db10916f9)
 
 ```
 systemctl restart nftables
@@ -58,7 +56,7 @@ systemctl enable --now nftables
 ```
 ```
 useradd -m -s /bin/bash net_admin
-passwd net_admin         {VT} // P@SSword $%
+passwd net_admin         
 ```
 ```
 apt install sudo
@@ -82,8 +80,6 @@ systemctl restart frr
 vtysh
 ```
 ![image](https://github.com/user-attachments/assets/341b7e12-fa3b-426e-a430-7cd1318fee58)  
-## {VT}  
-![изображение](https://github.com/user-attachments/assets/e7de284c-c755-4e8d-a81c-159accec126f)
 
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
 
@@ -128,23 +124,14 @@ systemctl restart networking
 ```
 nano /etc/sysctl.conf
 ```
-## {VT}  
-
-![изображение](https://github.com/user-attachments/assets/3b32923b-500d-44b2-bd9e-78d05c3d10e9)  
-
-
 ![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
 ```
-Sysctl -p
+sysctl -p
 ```
 ```
 nano /etc/nftables.conf
 ```
 ![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
-
-## {VT}  
-![изображение](https://github.com/user-attachments/assets/a5e2a664-3708-41b8-9985-34ebfb451a62)
-
 ```
 systemctl restart nftables
 systemctl enable --now nftables
@@ -163,19 +150,24 @@ echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 ## BR-RTR FыR-FыR-FыR
 
-![image](https://github.com/user-attachments/assets/737f3ce1-d43e-4254-8fd8-803e586261e1)
+```
+apt update && apt install frr -y
+```
 
-![image](https://github.com/user-attachments/assets/39019ea5-4fb2-4c6b-9cf7-0f5b09890cf2)
+```
+nano /etc/frr/daemons
+```
 
 ![image](https://github.com/user-attachments/assets/884bfaf7-2b29-4c5c-a176-c3daf92aa8e8)
 
-![image](https://github.com/user-attachments/assets/6035c821-332c-4c16-9757-a880f145df8f)
+```
+systemctk restart frr
+```
 
+```
+vtysh
+```
 ![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
-### {VT}  
-
-![изображение](https://github.com/user-attachments/assets/bdfdc547-be01-4507-9187-f3fbe213712d)
-
 
 ![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
 
