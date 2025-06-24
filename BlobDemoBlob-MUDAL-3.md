@@ -229,7 +229,9 @@ ipsec status
 
 Терминал >> su
 ping 192.168.200.2
+
 Должно пинговаться.
+
 Все.
 
 # 5. Принт-сервер на HQ-SRV
@@ -240,6 +242,8 @@ ping 192.168.200.2
 ## HQ-SRV 
 ```
 apt install -y rsyslog
+```
+```
 nano /etc/rsyslog.conf
 ```
 Раскоменчиваем строки под стрелками:
@@ -292,6 +296,8 @@ systemctl restart rsyslog
 ## BR-RTR 
 ```
 apt install -y rsyslog
+```
+```
 nano /etc/rsyslog.conf
 ```
 Начало приводим к такому виду:
@@ -309,12 +315,16 @@ nano /etc/rsyslog.conf
 Выходим, запускаем и рестартим:
 ```
 systemctl enable rsyslog
+```
+```
 systemctl restart rsyslog
 ```
 
 ## BR-SRV
 ```
 apt install -y rsyslog
+```
+```
 nano /etc/rsyslog.conf
 ```
 Начало приводим к такому виду:
@@ -328,12 +338,16 @@ nano /etc/rsyslog.conf
 Выходим, запускаем и рестартим:
 ```
 systemctl enable rsyslog
+```
+```
 systemctl restart rsyslog
 ```
 
 ## HQ-SRV
 Проверяем:
+```
 ls /opt/
+```
 Должно выйти что-то подобное:
 
 ![изображение](https://github.com/user-attachments/assets/ed4d2d4d-5aa9-437b-bc68-02b96481e419)
@@ -378,7 +392,7 @@ nano /etc/logrotate.d/rsyslog
 
 Все.
 
-##  7. “Мониторинг устройств с помощью открытого программного обеспечения”
+## 7. “Мониторинг устройств с помощью открытого программного обеспечения”
 Туть неть 
 
 # 8. Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
@@ -423,7 +437,7 @@ nano /etc/ansible/inventory.yml
 ```
 
 И вписываем это:
-```
+
 
 ---
 - name: inventory of machines HQ-SRV and HQ-CLI
