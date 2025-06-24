@@ -212,7 +212,7 @@ echo "✅ All users added!"
 ![изображение](https://github.com/user-attachments/assets/dd08e76d-edf0-43e6-8522-4239277c5ab4)
 
 ```
-chmod +x /opt/import__users.sh
+chmod +x /opt/import_users.sh
 ```
 ```
 /opt/import_users.sh
