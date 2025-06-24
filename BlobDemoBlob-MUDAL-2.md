@@ -331,7 +331,7 @@ ssh-copy-id br-rtr.au-team.irpo                                                 
 
 ![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
 
-# Настройка SSH для возможности вставлять команды с HQ-CLI
+# 4.2 Настройка SSH для возможности вставлять команды с HQ-CLI
 
 ## BR-SRV HQ-SRV
 
