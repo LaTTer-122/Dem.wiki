@@ -36,7 +36,6 @@ systemctl restart networking
 nano /etc/sysctl.conf
 ```
 
-![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
 
 ![изображение](https://github.com/user-attachments/assets/ccb477ba-3576-4c1e-9f8e-c698072e39b3)
 
