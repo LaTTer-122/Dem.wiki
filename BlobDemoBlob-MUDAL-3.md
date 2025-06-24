@@ -453,7 +453,7 @@ nano /etc/ansible/inventory.yml
 
 И вписываем это:
 
-
+```
 ---
 - name: inventory of machines HQ-SRV and HQ-CLI
   hosts:
