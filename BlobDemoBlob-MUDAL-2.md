@@ -654,14 +654,6 @@ chain prerouting {
         }
 ```
 
-### {VT}
-```
-chain prerouting {
-                type nat hook prerouting priority filter; policy accept
-                ip daddr 172.16.5.2 tcp dport 3015 dnat ip to 192.168.200.2:3015
-                ip daddr 172.16.5.2 tcp dport 80 dnat ip to 192.168.200.2:8086
-        }
-```
 
 
 ![изображение](https://github.com/user-attachments/assets/0eea0cba-1b74-4152-a681-222752ca732f)
@@ -680,13 +672,7 @@ nano /etc/nftables.conf
                 ip daddr 172.16.4.1 tcp dport 2024 dnat ip to 192.168.100.2:2024
         }
 ```
-### {VT}  
-```
- chain prerouting {
-                type nat hook prerouting priority filter; policy accept
-                ip daddr 172.16.4.1 tcp dport 3015 dnat ip to 192.168.100.2:3015
-        }
-```
+
 
 ![изображение](https://github.com/user-attachments/assets/5df80701-dbeb-4f3f-8bd4-9def362042c0)
 
@@ -839,7 +825,7 @@ apachectl configtest
 
 ![изображение](https://github.com/user-attachments/assets/6d152285-21fb-42a0-8210-19ffffebbc75)
 
-## HQ-CLI(cker)
+## HQ-CLI
 Заходим по ссылке
 ```
 http://moodle.au-team.irpo/moodle
@@ -887,7 +873,7 @@ http://moodle.au-team.irpo/moodle
 
 ![изображение](https://github.com/user-attachments/assets/a00b1c9e-f764-4e2a-ba06-452be643e50f)
 
-APACHE_EBACHE HOTOVO EbACH!
+Все
 
 # 8. NGINX 
 ## HQ-RTR
@@ -898,15 +884,22 @@ apt install nginx -y
 
 ```
 systemctl start nginx
+```
+```
 systemctl enable nginx
 ```
-
+```
 apt install dos2unix -y
+```
+```
 cd /etc/nginx/sites-available
+```
+```
 curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/reverse-proxy.conf
+```
 И проверяем
 
-Создаем и заполняем конфиh
+Создаем и заполняем конфиг
 ```
 nano /etc/nginx/sites-available/reverse-proxy.conf
 ```
@@ -941,7 +934,6 @@ server {
 
 ![изображение](https://github.com/user-attachments/assets/fc781cea-f4cf-4b4b-8be0-b9daa9735273)
 
-LT(Башое спасиба напарник что написал все эти конфиги)
 Опять символьная ссылка
 ```
 ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/
@@ -966,7 +958,6 @@ apt-get install -y yandex-browser-stable
 
 ![изображение](https://github.com/user-attachments/assets/ad93f6e0-fbc8-405a-ab4f-0097d7b7d42d)
 
-Готово! 2й Модуль Пройден фееричным установкой говна в виде Установки Яндекса!  
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
 
@@ -998,4 +989,3 @@ ansible all -m ping
 
 Если что-то не зеленое, на тех машинах где красное проверяем конфиг ssh, а также конфиг ansible на br-srv и получили ли машины ключи
 
-Теперь точно все, Спасибо Сан-Саныч за сегодняшний день, потраченного времени конечно, жаль..
