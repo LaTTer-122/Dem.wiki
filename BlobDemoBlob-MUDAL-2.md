@@ -1,4 +1,5 @@
-### 1. BR-SRV SAMBU
+# 1. SAMBU
+## BR-SRV
 
 !!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
 
@@ -50,7 +51,7 @@ samba-tool domain info 127.0.0.1
 ```
 Как видим че то не так, надо перезапустить машинку
 
-### HQ-CLI
+## HQ-CLI
 
 !!ATTENTION!! сделайте снэпшот на всякий слусай !!ATTENTION!!
 
@@ -143,7 +144,8 @@ chmod +x /opt/import__users.sh
 /opt/import_users.sh
 ```
 
-## 2. HQ-SRV RAID_NOSHADOW LEGENDS 
+# 2. RAID_NOSHADOW LEGENDS
+## HQ-SRV 
 
 Добавляем 3 диска scsi по 1 ГБ.
 
@@ -225,7 +227,7 @@ systemctl restart nfs-kernel-server
 update-initramfs –u
 ```
 
-### Настройка автомонтирования на HQ-CLI
+## Настройка автомонтирования на HQ-CLI
 
 Переходим в терминал >> su
 ```
@@ -246,10 +248,13 @@ Lets check
 
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
-### 3. ЧМОНЯ! (chrony) HQ-RTR
+# 3. CHRONY 
+## HQ-RTR
 
 ```
 apt install -y chrony
+```
+```
 nano /etc/chrony/chrony.conf
 ```
 
@@ -260,7 +265,7 @@ systemctl enable --now chrony
 systemctl restart chronyd
 ```
 
-### ЧМОНЯ-2 HQ-SRV BR-SRV BR-RTR
+## HQ-SRV BR-SRV BR-RTR
 
 ```
 apt install -y chrony
@@ -272,7 +277,7 @@ nano /etc/chrony/chrony.conf
 systemctl enable --now chrony 
 systemctl restart chronyd
 ```
-### HQ-CLI
+## HQ-CLI
 
 Переходим в терминал >> su
 
@@ -286,15 +291,15 @@ nano /etc/chrony.conf
 systemct restart chronyd
 ```
 
-### HQ-RTR 
+## HQ-RTR 
 
 Можно проверить работоспособность chrony командой chronyc clients. (хз почему br-rtr определяется как адрес туннеля)
 
 ![изображение](https://github.com/user-attachments/assets/333b1693-1709-4445-8ce2-7ebb3d6e327f)
 
 
-### 4. ANSIBLE
-**BR-SRV**
+# 4. ANSIBLE
+## BR-SRV
 ```
 apt install -y ansible
 mkdir -p /etc/ansible
@@ -324,9 +329,9 @@ ssh-copy-id br-rtr.au-team.irpo                                                 
 
 ![изображение](https://github.com/user-attachments/assets/1e36278b-0fb2-475f-8f91-d3ab358c9361)
 
-### Настройка SSH для возможности вставлять команды с HQ-CLI
+## Настройка SSH для возможности вставлять команды с HQ-CLI
 
-**BR-SRV**
+### BR-SRV
 
 ```
 nano /etc/ssh/sshd_config
@@ -340,7 +345,7 @@ systemctl restart sshd
 Подобным образом можно поменять конфиг на HQ-SRV и тоже можно будет заходить и на нее.
 **НО не забываем поменять все обратно перед настройкой Ansible и когда будешь заканчивать все демо.**
 
-**HQ-CLI**
+### HQ-CLI
 Пароли от всех машин -- toor
 По этой команде можно заходить на машины BR-SRV и HQ-SRV
 
@@ -350,8 +355,8 @@ systemctl restart sshd
 
 ![изображение](https://github.com/user-attachments/assets/99c0529c-b3e4-4863-9f93-a30ee047fee4)
 
-### 5. MEDIA WIKI
-**BR-SRV**
+# 5. MEDIA WIKI
+## BR-SRV
 ```
 apt install –y docker.io docker.compose
 systemctl enable --now docker.service
@@ -362,7 +367,6 @@ dos2unix ~/wiki.yml
 Проверяем его наличие:
 nano ~/wiki.yml
 ```
-### MEDIA-WIKI Boss1
 
 ```
 version: '3'
@@ -409,7 +413,7 @@ docker-compose -f wiki.yml up -d
 
 ![изображение](https://github.com/user-attachments/assets/6fc7bea3-1449-45fe-a6a7-d22d3d26a048)
 
-**HQ-CLI**
+## HQ-CLI
 терминал >> su
 
 ```
@@ -479,7 +483,7 @@ systemctl restart sshd
 
 После переброса файла(следующий шаг), меняем в ssh все как было
 
-# BR-SRV
+## BR-SRV
 Перекидываем файл с HQ-CLI на BR-SRV
 ```
 scp administrator@hq-cli.au-team.irpo:/home/AU-TEAM.IRPO/administrator/Downloads/LocalSettings.php ./
@@ -505,7 +509,7 @@ docker-compose -f wiki.yml up -d
 
 ![изображение](https://github.com/user-attachments/assets/af867bf7-a7b5-4225-8360-ffbeed38b9fd)
 
-# HQ-CLI
+## HQ-CLI
 Заходим в Мозиле на следующий сайт
 ```
 http://wiki.au-team.irpo:8080/
@@ -527,8 +531,8 @@ http://wiki.au-team.irpo:8080/
 Если нет то Хоспаде куда я жмав
 
 
-### 6. Меняем NFT(ables)
-## BR-rtr NFT
+# 6. Меняем NFT(ables)
+## BR-RTR 
 ```
 nano /etc/nftables.conf
 ```
@@ -556,7 +560,7 @@ chain prerouting {
 systemctl restart nftables
 ```
 
-## HQ-RTR NFT
+## HQ-RTR 
 ```
 nano /etc/nftables.conf
 ```
@@ -580,7 +584,7 @@ nano /etc/nftables.conf
 systemctl restart nftables
 ```
 
-### 7. APACHE-EBACHE
+# 7. APACHE
 
 ## HQ-SRV
 
@@ -738,7 +742,7 @@ http://moodle.au-team.irpo/moodle
 
 ![изображение](https://github.com/user-attachments/assets/4b1001c8-6f0d-44e0-82e7-80beb3642d9c)
 
-Родная (Хто?)
+Родная 
 
 ![изображение](https://github.com/user-attachments/assets/176b7935-6379-4abe-8816-be76b25358fb)
 
@@ -775,7 +779,7 @@ http://moodle.au-team.irpo/moodle
 
 APACHE_EBACHE HOTOVO EbACH!
 
-### 8. NGINX (Боже кто это придумал название? ассоциация только c GINGER с перепутанными 1й и 3й буквами)
+# 8. NGINX 
 ## HQ-RTR
 ```
 apt install nginx -y
@@ -844,8 +848,7 @@ nginx -t
 systemctl reload nginx
 ```
 
-### 9. Яндекс браузер
-LT (Я вот реально не понимаю зачем устанавливать это говнище, когда есть хз, опера, или УЖЕ установленная Mozilla)
+# 9. Яндекс браузер
 
 ## HQ-CLI
 Терминал >> su
@@ -858,9 +861,8 @@ apt-get install -y yandex-browser-stable
 
 
 
-ЕСЛИ ты прошел 2й модуль, то во-первых, я пздц тебе завидую, а во-вторых сделай такие правки чтобы был более правильный прохрюк
 
-### (с)Правки(V durku)
+# ФИКС SSH
 ## HQ-SRV, BR-SRV 
 ```
 nano /etc/ssh/sshd_config
@@ -874,26 +876,13 @@ nano /etc/ssh/sshd_config
 ```
 systemctl restart sshd
 ```
-## HQ-CLI
-Терминал >> su
-```
-nano /etc/openssh/sshd_config
-```
-
-![изображение](https://github.com/user-attachments/assets/2664c8d4-7986-4a93-9873-531f9527d161)
-
-![изображение](https://github.com/user-attachments/assets/28393299-6590-45b4-ac9b-d7807a8f5ceb)
-
-```
-systemctl restart sshd
-```
 
 ## BR-SRV
 Ну и проверяем весь ssh с помощь ansible
 ```
 ansible all -m ping
 ```
-После такого ТЫК должно быть все так
+После такого должно быть все так
 
 ![изображение](https://github.com/user-attachments/assets/c1c3ea67-658f-4317-a0b9-98e6f6e41509)
 
