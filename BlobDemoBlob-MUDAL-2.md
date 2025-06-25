@@ -651,7 +651,7 @@ http://mediawiki.au-team.irpo:8080/
 
 Вводим следующие данные. Пароль – WikiP@ssw0rd
 
-![изображение](https://github.com/user-attachments/assets/0a2c0e9a-54a8-47fd-8750-5de1cc86d603)
+![image](https://github.com/user-attachments/assets/6cec73de-d650-40cc-9561-166f0bce761c)
 
 ![изображение](https://github.com/user-attachments/assets/d9d2c048-d03c-4863-b45e-16d1ca6e42da)
 
