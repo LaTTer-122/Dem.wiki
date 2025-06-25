@@ -6,9 +6,10 @@
 
 Моя лаба (полный аналог этой лабы с гитхаба, но сделана в ворде, открывается и на клиенте):
   
-https://disk.yandex.ru/d/cHy8eAOWCaprVA  
+https://clck.ru/3Mnhvo
 
-[nasha laba.docx](https://github.com/user-attachments/files/20865152/nasha.laba.docx)
+[nasha laba.docx](https://github.com/user-attachments/files/20908237/nasha.laba.docx)
+
  
 Чья-то лаба:  
 
@@ -16,9 +17,10 @@ https://github.com/4bobus/laba
 
 Пример готового отчета:  
 
-https://github.com/4bobus/laba/blob/2ffa02f13e98c4a8ac716e8e08e0b6cf1ac3b2f7/%D0%9E%D1%82%D1%87%D0%B5%D1%82.docx  
+https://github.com/4bobus/laba/blob/main/%D0%9E%D1%82%D1%87%D0%B5%D1%82.docx
 
-[Отчет (1).docx](https://github.com/user-attachments/files/20865142/1.docx) 
+[Отчет Клещёв.docx](https://github.com/user-attachments/files/20908243/default.docx)
+
 
 Заходим на стенды:
 ```
