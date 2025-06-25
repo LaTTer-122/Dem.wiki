@@ -125,36 +125,33 @@ nano /etc/nftables.conf
 Ну и после flush ruleset вписываем это:
 ```
 table inet filter {
-        chain input {
-                type filter hook input priority 0; policy drop;
-                log prefix "Dropped Input: " level debug
-                iif lo accept
-                ct state established,related accept
-                tcp dport { 22, 53, 80, 443, 2024 } accept
-                udp dport { 53, 123, 500, 4500 } accept
-                ip protocol icmp accept
-                ip protocol esp accept
-                ip protocol gre accept
-                ip protocol ospf accept
-        }
-
-        chain forward {
-                type filter hook forward priority 0; policy drop;
-                log prefix "Dropped Input: " level debug 
-                iif lo accept
-                ct state established,related accept
-                tcp dport { 22, 53, 80, 443, 2024 } accept
-                udp dport { 53, 123, 500, 4500 } accept
-                ip protocol esp accept
-                ip protocol icmp accept
-                ip protocol gre accept
-                ip protocol ospf accept
-        }
-
-        chain output {
-                type filter hook output priority 0;
-                policy accept
-        }
+	chain input {
+		type filter hook input priority 0; policy drop;
+		log prefix "Dropped Input: " level debug
+		iif lo accept
+		ct state established,related accept
+		tcp dport { 22,514,53,80,443,3015,445,139,88 } accept
+		udp dport { 53,123,500,4500,88,137 } accept
+		ip protocol icmp accept
+		ip protocol esp accept
+		ip protocol gre accept
+		ip protocol ospf accept
+	}
+	chain forward {
+		type filter hook forward priority 0; policy drop;
+		log prefix "Dropped forward: " level debug
+		iif lo accept
+		ct state established,related accept
+		tcp dport { 22,514,53,80,443,3015,445,139,88 } accept
+		udp dport { 53,123,500,4500,88,137 } accept
+		ip protocol icmp accept
+		ip protocol esp accept
+		ip protocol gre accept
+		ip protocol ospf accept
+	}
+	chain output {
+		type filter hook output priority 0; policy accept;
+	}
 }
 ```
 
@@ -178,34 +175,33 @@ nano /etc/nftables.conf
 Ну и после flush ruleset вписываем это:
 ```
 table inet filter {
-        chain input {
-                type filter hook input priority 0; policy drop;
-                iif lo accept
-                ct state established,related accept
-                tcp dport { 22, 53, 80, 443, 2024 } accept
-                udp dport { 53, 123, 500, 4500 } accept
-                ip protocol icmp accept
-                ip protocol esp accept
-                ip protocol gre accept
-                ip protocol ospf accept
-        }
-
-        chain forward {
-                type filter hook forward priority 0; policy drop;
-                iif lo accept
-                ct state established,related accept
-                tcp dport { 22, 53, 80, 443, 2024 } accept
-                udp dport { 53, 123, 500, 4500 } accept
-                ip protocol icmp accept
-                ip protocol esp accept
-                ip protocol gre accept
-                ip protocol ospf accept
-        }
-
-        chain output {
-                type filter hook output priority 0;
-                policy accept
-        }
+	chain input {
+		type filter hook input priority 0; policy drop;
+		log prefix "Dropped Input: " level debug
+		iif lo accept
+		ct state established,related accept
+		tcp dport { 22,514,53,80,443,3015,445,139,88 } accept
+		udp dport { 53,123,500,4500,88,137 } accept
+		ip protocol icmp accept
+		ip protocol esp accept
+		ip protocol gre accept
+		ip protocol ospf accept
+	}
+	chain forward {
+		type filter hook forward priority 0; policy drop;
+		log prefix "Dropped forward: " level debug
+		iif lo accept
+		ct state established,related accept
+		tcp dport { 22,514,53,80,443,3015,445,139,88 } accept
+		udp dport { 53,123,500,4500,88,137 } accept
+		ip protocol icmp accept
+		ip protocol esp accept
+		ip protocol gre accept
+		ip protocol ospf accept
+	}
+	chain output {
+		type filter hook output priority 0; policy accept;
+	}
 }
 ```
 
