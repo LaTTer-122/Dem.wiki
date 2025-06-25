@@ -719,13 +719,13 @@ nano /etc/nftables.conf
 chain prerouting {
                 type nat hook prerouting priority filter; policy accept
                 ip daddr 172.16.50.2 tcp dport 3015 dnat ip to 192.168.200.2:3015
-                ip daddr 172.16.50.2 tcp dport 80 dnat ip to 192.168.200.2:8086
+                ip daddr 172.16.50.2 tcp dport 80 dnat ip to 192.168.200.2:8080
         }
 ```
 
 
 
-![изображение](https://github.com/user-attachments/assets/0eea0cba-1b74-4152-a681-222752ca732f)
+![image](https://github.com/user-attachments/assets/76b932cc-9eae-4a3a-89e1-67a7ad183b22)
 
 ```
 systemctl restart nftables
@@ -744,7 +744,7 @@ nano /etc/nftables.conf
 ```
 
 
-![изображение](https://github.com/user-attachments/assets/5df80701-dbeb-4f3f-8bd4-9def362042c0)
+![image](https://github.com/user-attachments/assets/0c661a50-3fbf-47ca-b57f-62d87e43cf6c)
 
 ```
 systemctl restart nftables
