@@ -19,7 +19,7 @@ conn gre-tunnel
         authby=secret
 ```
 
-![изображение](https://github.com/user-attachments/assets/b32a2c8e-eaae-4c97-a3c0-811f49501b02)
+![image](https://github.com/user-attachments/assets/04998e04-ca76-4210-a0fa-5f04c92423b2)
 
 ```
 nano /etc/ipsec.secrets
@@ -30,7 +30,7 @@ nano /etc/ipsec.secrets
 172.16.40.2 172.16.50.2 : PSK “123qweR%”
 ```
 
-![изображение](https://github.com/user-attachments/assets/1b82c36c-7630-4474-90e5-943acc901a3c)
+![image](https://github.com/user-attachments/assets/1f8898e0-f5da-4b96-ae53-bfd6788c9af5)
 
 !!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 
@@ -68,7 +68,7 @@ conn gre-tunnel
         authby=secret
 ```
 
-![изображение](https://github.com/user-attachments/assets/b248d42c-ab2e-440a-9fb6-3cbbadbdf1d9)
+![image](https://github.com/user-attachments/assets/7c535b2e-291b-40c0-b432-d8f580a79ba3)
 
 ```
 nano /etc/ipsec.secrets
@@ -78,7 +78,7 @@ nano /etc/ipsec.secrets
 172.16.50.2 172.16.40.2 : PSK “123qweR%”
 ```
 
-![изображение](https://github.com/user-attachments/assets/48144914-eba7-4b57-b237-6e01e72f3545)
+![image](https://github.com/user-attachments/assets/d371136c-e2e6-4e6c-a340-badffb1a8823)
 
 ```
 nano /etc/strongswan.d/charon.conf
