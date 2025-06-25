@@ -345,6 +345,9 @@ exportfs -ra
 ```
 systemctl restart nfs-kernel-server
 ```
+
+> Можно на HQ-SRV скачать: apt install -y mariadb-* -y
+
 На этом настройка RAID на HQ-SRV завершена. Теперь необходимо знать следующее
 
 **ЖЕЛАТЕЛЬНО НЕ ПЕРЕЗАГРУЖАТЬ HQ-SRV**
@@ -795,6 +798,9 @@ apt install -y php php8.2 php-curl php-zip php-xml libapache2-mod-php php-mysql 
 ```
 apt install -y mariadb-* -y
 ```
+
+> Должен был быть установлен в рекомендациях
+
 Далее необходимо поменять 1000 на 5000 в php.ini . Поскольку, если сделать это позже, то ничего не запуститься.
 ```
 nano /etc/php/8.2/apache2/php.ini
