@@ -49,7 +49,7 @@ sysctl -p
 nano /etc/nftables.conf
 ```
 
-![image](https://github.com/user-attachments/assets/b8973866-eb3e-40e7-9d9a-817ada955b6b)
+![image](https://github.com/user-attachments/assets/a9993ad5-5839-491b-a773-3c9bf10a74b2)
 
 
 ```
@@ -68,7 +68,7 @@ systemctl enable --now nftables
 useradd -m -s /bin/bash net_admin
 ```
 ```
-passwd net_admin             //пароль P@ssw0rd
+passwd net_admin             //пароль P@$$word
 ```
 ```
 apt install sudo
@@ -94,7 +94,7 @@ vtysh
 **_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
 
 
-![image](https://github.com/user-attachments/assets/341b7e12-fa3b-426e-a430-7cd1318fee58)  
+![image](https://github.com/user-attachments/assets/2831c785-4e39-4e00-a9ae-41ac1a26f23a)  
 
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
 
@@ -123,23 +123,26 @@ nano /etc/network/interfaces
 ```
 auto ens18
 iface ens18 inet static
-address 172.16.5.2/28
-gateway 172.16.5.1
+address 172.16.50.2/28
+gateway 172.16.50.1
 
 auto ens19
 iface ens19 inet static
-address 192.168.200.1/27
+address 192.168.200.1/28
 
 auto tun0
 iface tun0 inet tunnel
    mode gre
    address 172.16.100.2
    netmask 255.255.255.252
-   local 172.16.5.2
-   endpoint 172.16.4.2
+   local 172.16.50.2
+   endpoint 172.16.40.2
    ttl 255
 ```
 **_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
+
+![image](https://github.com/user-attachments/assets/d8149fbc-39d8-4581-ace7-92ef41d28bdc)
+
 ```
 systemctl restart networking
 ```
@@ -153,7 +156,7 @@ sysctl -p
 ```
 nano /etc/nftables.conf
 ```
-![image](https://github.com/user-attachments/assets/b46e35f9-0566-468f-86ba-1b5e33068497)
+![image](https://github.com/user-attachments/assets/29febd10-1cbb-4f71-88d1-30b0856b70e7)
 ```
 systemctl restart nftables
 ```
@@ -170,7 +173,7 @@ systemctl enable --now nftables
 useradd -m -s /bin/bash net_admin
 ```
 ```
-passwd net_admin            //пароль P@ssw0rd
+passwd net_admin            //пароль P@$$word
 ```
 ```
 apt install sudo
@@ -201,7 +204,7 @@ vtysh
 **_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
 
 
-![image](https://github.com/user-attachments/assets/dff32c70-1377-40ea-b38b-2b3803d0d1dd)
+![image](https://github.com/user-attachments/assets/6f70bf1e-806f-4bfe-88ed-d60c75d269ce)
 
 ![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
 
@@ -227,9 +230,12 @@ nano /etc/network/interfaces
 ```
 auto ens18
 iface ens18 inet static
-address 192.168.100.2/26
+address 192.168.100.2/27
 gateway 192.168.100.1
 ```
+
+![image](https://github.com/user-attachments/assets/2c358b2a-6bd5-4ff4-ae62-3dd545ab31ff)
+
 ```
 systemctl restart networking
 ```
@@ -283,9 +289,12 @@ nano /etc/network/interfaces
 ```
 auto ens18
 iface ens18 inet static
-address 192.168.200.2/27
+address 192.168.200.2/28
 gateway 192.168.200.1
 ```
+
+![image](https://github.com/user-attachments/assets/30451c63-40b3-427f-9bc5-eb71c6933848)
+
 ```
 systemctl restart networking
 ```
@@ -329,18 +338,20 @@ systemctl restart sshd
 
 
 ## HQ-CLI
-Необходимо сменить таймзону на нашу:
+Необходимо поставить имя машине:
 
 Заходим в терминал >> su
 
 ```
-timedatectl set-timezone Asia/Yekaterinburg
-```
-И поставить имя пользователя:
-```
 hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 ```
-ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА 
+И сменить таймзону:
+
+```
+timedatectl set-timezone Asia/Yekaterinburg
+```
+
+**ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА**
 
 
 
