@@ -703,6 +703,7 @@ http://wiki.au-team.irpo:8080/
 ![изображение](https://github.com/user-attachments/assets/ac3d75d7-0f4e-4ddc-877e-910b0d80ad94)
 
 Успех ли?
+Надеюсь
 
 ![изображение](https://github.com/user-attachments/assets/e943245c-3a49-43a7-8edc-3fa9a31db408)
 
@@ -717,8 +718,8 @@ nano /etc/nftables.conf
 ```
 chain prerouting {
                 type nat hook prerouting priority filter; policy accept
-                ip daddr 172.16.5.2 tcp dport 2024 dnat ip to 192.168.200.2:2024
-                ip daddr 172.16.5.2 tcp dport 80 dnat ip to 192.168.200.2:8080
+                ip daddr 172.16.50.2 tcp dport 3015 dnat ip to 192.168.200.2:3015
+                ip daddr 172.16.50.2 tcp dport 80 dnat ip to 192.168.200.2:8086
         }
 ```
 
@@ -737,7 +738,8 @@ nano /etc/nftables.conf
 ```
     chain prerouting {
                 type nat hook prerouting priority filter; policy accept
-                ip daddr 172.16.4.1 tcp dport 2024 dnat ip to 192.168.100.2:2024
+                ip daddr 172.16.40.2 tcp dport 3015 dnat ip to 192.168.100.2:3015
+                ip daddr 172.16.40.2 tcp dport 80 dnat ip to 192.168.100.2:80
         }
 ```
 
