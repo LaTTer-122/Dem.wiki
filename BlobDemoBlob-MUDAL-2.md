@@ -585,7 +585,7 @@ services:
       # - ./LocalSettings.php:/var/www/html/LocalSettings.php
 
   database:
-    container_name: db
+    container_name: mariadb
     image: mariadb
     restart: always
     environment:
@@ -602,7 +602,7 @@ volumes:
     external: true
 ```
 
-![изображение](https://github.com/user-attachments/assets/01912d11-0654-4c25-b51a-dd46840a0201)
+![image](https://github.com/user-attachments/assets/3f883888-c683-434e-aa03-767c8efc1fd4)
 
 
 ```
