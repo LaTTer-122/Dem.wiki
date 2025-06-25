@@ -180,7 +180,7 @@ table inet filter {
 }
 ```
 
-![изображение](https://github.com/user-attachments/assets/27832416-5571-48fa-9b53-919088bc2330)
+![image](https://github.com/user-attachments/assets/a2288049-a959-4a25-b1e4-1462668bd335)
 
 Применяем и рестартим:
 ```
@@ -251,7 +251,7 @@ table inet filter {
 }
 ```
 
-![изображение](https://github.com/user-attachments/assets/36ba3a34-38a3-43d6-b2f8-2f8454858276)
+![image](https://github.com/user-attachments/assets/6a80a3a0-c71f-47f1-9214-412a38819bff)
 
 Применяем и рестартим:
 ```
