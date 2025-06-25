@@ -115,6 +115,29 @@ ping 192.168.200.2
 
 # 4. Настройка межсетевого экрана между HQ-RTR и BR-RTR
 ## HQ-RTR 
+
+Если Курл работает:
+
+```
+apt install dos2unix -y
+```
+
+```
+apt install curl -y
+```
+
+> По идее, уже должны были быть скачаны
+
+```
+curl -o /etc/nftables.conf https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/hq-rtr/nftables.conf
+```
+
+```
+dos2unix /etc/nftables.conf
+```
+
+И проверяем (или вводим):
+
 ```
 nano /etc/nftables.conf
 ```
@@ -165,6 +188,27 @@ systemctl restart nftables
 /etc/nftables.conf
 ```
 ## BR-RTR 
+
+Если Курл работает:
+
+```
+apt install dos2unix -y
+```
+
+```
+apt install curl -y
+```
+
+```
+curl -o /etc/nftables.conf https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/br-rtr/nftables.conf
+```
+
+```
+dos2unix /etc/nftables.conf
+```
+
+И проверяем (или вводим):
+
 ```
 nano /etc/nftables.conf
 ```
