@@ -82,7 +82,7 @@ echo "echo net_admin ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 ### HQ-RTR-FыR-FыR-FыR 
 ```
-apt update && apt install frr
+apt update && apt install -y frr
 ```
 ```
 nano /etc/frr/daemons
