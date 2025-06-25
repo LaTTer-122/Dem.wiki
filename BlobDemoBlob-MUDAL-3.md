@@ -696,7 +696,7 @@ nano /etc/zabbix/zabbix_agentd.conf
 
 
 # 8. Механизм инвентаризации машин HQ-SRV и HQ-CLI через Ansible на BR-SRV  
-## HQ-SRV  
+## HQ-SRV 
 Возвращаем sshuser’а в конфиге ssh, если вы меняли.
 ```
 nano /etc/ssh/sshd_config
@@ -723,9 +723,19 @@ ansible all -m ping
 ```
 mkdir /etc/ansible/PC_INFO
 ```
+
+Если курл работает:
+
 ```
 apt install dos2unix -y
 ```
+
+```
+apt install -y curl
+```
+
+> По идее, уже должен был быть установлен
+
 ```
 cd /etc/ansible
 ```
