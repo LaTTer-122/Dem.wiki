@@ -916,4 +916,6 @@ cat /etc/ansible/NETWORK_INFO/BR-RTR/iptablesRules
 
 ![изображение](https://github.com/user-attachments/assets/f1770d75-3dd1-4686-a98e-7dc57151f1c5)
 
+Все.
+
 
