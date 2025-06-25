@@ -21,6 +21,9 @@ https://github.com/4bobus/laba/blob/main/%D0%9E%D1%82%D1%87%D0%B5%D1%82.docx
 
 [Отчет Клещёв.docx](https://github.com/user-attachments/files/20908243/default.docx)
 
+[otchet Kleshev.docx](https://github.com/user-attachments/files/20908258/otchet.Kleshev.docx)
+
+
 
 Заходим на стенды:
 ```
