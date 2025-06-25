@@ -72,7 +72,9 @@ https://github.com/4bobus/laba/blob/main/%D0%9E%D1%82%D1%87%D0%B5%D1%82.docx
 # ТАБЛИЦА АДРЕСАЦИИ
 IP-адреса оставляем, меняем только маски. Обязательно делаем такую же в отчете:
 
-![изображение](https://github.com/user-attachments/assets/5723cd35-02da-4ec2-9a74-6272a1602606)
+![image](https://github.com/user-attachments/assets/fb727e3e-3763-4246-a455-59b03a92dcd2)
+![image](https://github.com/user-attachments/assets/fb727e3e-3763-4246-a455-59b03a92dcd2)
+![image](https://github.com/user-attachments/assets/fb727e3e-3763-4246-a455-59b03a92dcd2)
 
 | Имя устройства | IP address       | gateway       |  
 | :---           | :---             | :---          |
