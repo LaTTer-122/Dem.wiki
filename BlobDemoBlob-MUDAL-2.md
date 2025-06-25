@@ -249,12 +249,12 @@ apt update && apt install -y mdadm
 
 Следующая строка меняется в соответствии от того, как встали диски. То есть, если они встали, как на скриншоте выше, то она выглядит так:
 ```
-mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
+mdadm --create --verbose /dev/md0 --level=0 --raid-devices=3 /dev/sdb /dev/sdc /dev/sdd
 ```
 
 **_!!ATTENTION!! данный скриншот mdadm'а нужно отобразить в отчете !!ATTENTION!!_**
 
-![image](https://github.com/user-attachments/assets/35427457-8fa5-4838-8d83-3e53dc965255)
+![image](https://github.com/user-attachments/assets/9b30f03a-eaec-4f9e-8b1b-288ce6865e77)
 
 **_!!ATTENTION!! данный скриншот mdadm'а нужно отобразить в отчете !!ATTENTION!!_**
 
@@ -268,7 +268,7 @@ lsblk
 ```
 cat /proc/mdstat
 ```
-![изображение](https://github.com/user-attachments/assets/2b1ea129-8747-4f0c-af95-c884b198f62e)
+![image](https://github.com/user-attachments/assets/61cafb22-b393-45f2-97e3-0d187fd2ae06)
 
 Сохраняем конфигурацию массива в файл /etc/mdadm.conf
 ```
@@ -458,6 +458,7 @@ curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/host
 ```
 dos2unix /etc/ansible/hosts.file
 ```
+Проверяем:
 ```
 nano /etc/ansible/hosts
 ```
