@@ -172,7 +172,7 @@ curl -O https://raw.githubusercontent.com/4bobus/laba/refs/heads/main/files/impo
 ls /opt
 ```
 ```
-dos2unix ~/import_users.sh
+dos2unix import_users.sh
 ```
 
 ![изображение](https://github.com/user-attachments/assets/fd7e9439-0125-4b01-849d-520133da8a43)
