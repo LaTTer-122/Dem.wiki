@@ -39,10 +39,10 @@ systemctl restart networking
 ```
 ``` 
 nano /etc/sysctl.conf
+```
 
 И раскоменчиваем net.ipv4.ip_forward=1
 
-```
 ![image](https://github.com/user-attachments/assets/58cd91b9-df68-43f9-955a-053939197f72)
 
 ```
@@ -151,10 +151,10 @@ systemctl restart networking
 ```
 ```
 nano /etc/sysctl.conf
+```
 
 И раскоменчиваем net.ipv4.ip_forward=1
 
-```
 ![image](https://github.com/user-attachments/assets/28a7f8a4-a239-40a1-91ea-adbc3b4db997)
 ```
 sysctl -p
