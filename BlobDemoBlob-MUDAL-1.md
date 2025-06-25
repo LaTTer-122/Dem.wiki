@@ -32,7 +32,7 @@ iface tun0 inet tunnel
 ```
 **_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
 
-![image](https://github.com/user-attachments/assets/0b8d5a81-6ced-4480-9a8e-213b7703e5e5)
+![image](https://github.com/user-attachments/assets/8f7b1f81-115f-423d-a5e8-0abbca27b73c)
 
 ```
 systemctl restart networking
@@ -141,7 +141,7 @@ iface tun0 inet tunnel
 ```
 **_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
 
-![image](https://github.com/user-attachments/assets/d8149fbc-39d8-4581-ace7-92ef41d28bdc)
+![image](https://github.com/user-attachments/assets/51b50ae4-fb3f-469b-94b9-32f384cac1ef)
 
 ```
 systemctl restart networking
@@ -234,7 +234,7 @@ address 192.168.100.2/27
 gateway 192.168.100.1
 ```
 
-![image](https://github.com/user-attachments/assets/2c358b2a-6bd5-4ff4-ae62-3dd545ab31ff)
+![image](https://github.com/user-attachments/assets/3116a20b-61db-4107-b74a-a1923e056fc8)
 
 ```
 systemctl restart networking
@@ -293,7 +293,7 @@ address 192.168.200.2/28
 gateway 192.168.200.1
 ```
 
-![image](https://github.com/user-attachments/assets/30451c63-40b3-427f-9bc5-eb71c6933848)
+![image](https://github.com/user-attachments/assets/5dc671d3-890a-44c3-97f1-f553bb34b2c1)
 
 ```
 systemctl restart networking
