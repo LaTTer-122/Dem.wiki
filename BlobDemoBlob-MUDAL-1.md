@@ -243,7 +243,7 @@ systemctl restart networking
 Здесь тоже нужен пользователь с правами:
 
 ```
-useradd -u 1010 -m -s /bin/bash sshuser
+useradd -u 1015 -m -s /bin/bash sshuser
 ```
 ```
 passwd sshuser     // пароль P@ssw0rd
@@ -301,7 +301,7 @@ systemctl restart networking
 
 
 ```
-useradd -u 1010 -m -s /bin/bash sshuser
+useradd -u 1015 -m -s /bin/bash sshuser
 ```
 ```
 passwd sshuser          //пароль P@ssw0rd
