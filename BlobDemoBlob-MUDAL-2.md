@@ -359,7 +359,7 @@ Lets check
 
 **_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
 
-![изображение](https://github.com/user-attachments/assets/74cf6094-6760-45ff-9626-62971bf21577)
+![image](https://github.com/user-attachments/assets/4bf7c5c8-fce3-46f0-8afe-2ccb37da97e6)
 
 **_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
 
@@ -503,7 +503,7 @@ systemctl restart sshd
 Пароли от всех машин -- toor
 По этой команде можно заходить на машины BR-SRV и HQ-SRV
 
-![изображение](https://github.com/user-attachments/assets/cdd0a15b-9e97-4c92-b9b5-2a6c9a2aba86)
+![image](https://github.com/user-attachments/assets/cb56c06c-8040-4c64-afb1-209baa26af0b)
 
 На HQ-RTR и BR-RTR ничего не надо менять и всегда можно заходить по команде ниже
 
