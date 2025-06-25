@@ -734,7 +734,7 @@ apt install dos2unix -y
 apt install -y curl
 ```
 
-> По идее, уже должен был быть установлен
+> По идее, уже должны были быть установлен
 
 ```
 cd /etc/ansible
@@ -813,9 +813,9 @@ apt install -y sudo
 ```
 mkdir /etc/ansible/NETWORK_INFO
 ```
-```
-apt install dos2unix -y
-```
+
+Если работает Курл:
+
 ```
 cd /etc/ansible
 ```
