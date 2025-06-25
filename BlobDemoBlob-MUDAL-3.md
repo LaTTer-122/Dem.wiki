@@ -278,7 +278,10 @@ ipsec status
 ping 192.168.200.2
 ```
 
-Должно пинговаться.
+![image](https://github.com/user-attachments/assets/0839f61f-0465-46eb-b822-9a78cbd2931e)
+
+
+Если пингуется, все хорошо.
 
 Все.
 
