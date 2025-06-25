@@ -287,6 +287,10 @@ mkdir -p /raid0
 ```
 echo “/dev/md0 /raid0 ext4 defaults 0 0” | tee -a /etc/fstab  
 ```
+
+![image](https://github.com/user-attachments/assets/5675062a-701f-46e2-ae3d-256eb69a6049)
+
+
 Монтируем файловую систему
 ```
 mount -a
