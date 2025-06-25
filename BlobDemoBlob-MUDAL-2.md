@@ -175,7 +175,7 @@ dos2unix ~/import_users.sh
 nano /opt/import_users.sh
 ```
 
-> Можно вписать с помощью ssh по команде с HQ-CLI: ssh -p 3015 root@192.168.200.2
+> Можно вписать с помощью ssh по команде с HQ-CLI: ssh -p 3015 root@192.168.200.2   // пароль P@ssw0rd
 
 ```
 #!/bin/bash
