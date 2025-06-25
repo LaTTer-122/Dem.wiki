@@ -10,10 +10,10 @@ nano /etc/ipsec.conf
 ```
 conn gre-tunnel
         auto=start
-        left=172.16.4.2
+        left=172.16.40.2
         leftsubnet=0.0.0.0/0
         leftprotoport=47
-        right=172.16.5.2
+        right=172.16.50.2
         rightsubnet=0.0.0.0/0
         rightprotoport=47
         authby=secret
@@ -27,7 +27,7 @@ nano /etc/ipsec.secrets
 
 Вписываем в конец:
 ```
-172.16.4.2 172.16.5.2 : PSK “123qweR%”
+172.16.40.2 172.16.50.2 : PSK “123qweR%”
 ```
 
 ![изображение](https://github.com/user-attachments/assets/1b82c36c-7630-4474-90e5-943acc901a3c)
@@ -59,10 +59,10 @@ nano /etc/ipsec.conf
 ```
 conn gre-tunnel
         auto=start
-        left=172.16.5.2
+        left=172.16.50.2
         leftsubnet=0.0.0.0/0
         leftprotoport=47
-        right=172.16.4.2
+        right=172.16.40.2
         rightsubnet=0.0.0.0/0
         rightprotoport=47
         authby=secret
@@ -74,7 +74,9 @@ conn gre-tunnel
 nano /etc/ipsec.secrets
 ```
 Вписываем в конец:
-***172.16.5.2 172.16.4.2 : PSK “123qweR%”***
+```
+172.16.50.2 172.16.40.2 : PSK “123qweR%”
+```
 
 ![изображение](https://github.com/user-attachments/assets/48144914-eba7-4b57-b237-6e01e72f3545)
 
