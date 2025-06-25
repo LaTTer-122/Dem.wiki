@@ -157,6 +157,11 @@ nano /etc/krb5.conf
 ```
 apt install -y dos2unix
 ```
+
+```
+apt install -y curl
+```
+
 ```
 cd /opt
 ```
@@ -453,6 +458,11 @@ mkdir -p /etc/ansible
 ```
 apt install dos2unix -y
 ```
+
+```
+apt install -y curl
+```
+
 ```
 cd /etc/ansible
 ```
@@ -533,6 +543,11 @@ systemctl enable --now docker.service
 ```
 apt install dos2unix -y
 ```
+
+```
+apt install -y curl
+```
+
 ```
 cd ~/
 ```
@@ -984,6 +999,11 @@ systemctl enable nginx
 ```
 apt install dos2unix -y
 ```
+
+```
+apt install -y curl
+```
+
 ```
 cd /etc/nginx/sites-available
 ```
