@@ -265,7 +265,7 @@ ping 192.168.200.1
 ```
 nano /etc/ssh/sshd_config
 ```
-![image](https://github.com/user-attachments/assets/f2053d0b-f8b3-4fdd-9cdc-75797057fdb1)
+![image](https://github.com/user-attachments/assets/77578991-a089-4ca2-9d10-3626335805b8)
 
 ![image](https://github.com/user-attachments/assets/164dd5ba-d2d4-42ad-976d-af1c150c68b5)
 
@@ -324,7 +324,7 @@ ping 192.168.100.2
 ```
 nano /etc/ssh/sshd_config
 ```
-![image](https://github.com/user-attachments/assets/9f98059b-1d0c-4bca-8075-ef1d0c5d0bd5)
+![image](https://github.com/user-attachments/assets/f8197b2f-7568-4330-a325-af158df4e6c9)
 
 ![image](https://github.com/user-attachments/assets/164dd5ba-d2d4-42ad-976d-af1c150c68b5)
 
