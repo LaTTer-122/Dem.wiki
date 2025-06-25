@@ -1067,7 +1067,7 @@ nano /etc/ssh/sshd_config
 ```
 Меняем все в конфиге, как должно быть 
 
-![изображение](https://github.com/user-attachments/assets/13d3c64f-6eaf-4b5c-9a73-cc88ff46124a)
+![image](https://github.com/user-attachments/assets/f2053d0b-f8b3-4fdd-9cdc-75797057fdb1)
 
 ![изображение](https://github.com/user-attachments/assets/345c7259-ae13-4d62-b13c-974d050f774a)
 
