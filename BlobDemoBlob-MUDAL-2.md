@@ -278,16 +278,15 @@ mkfs.ext4 /dev/md0
 
 Создайте точку монтирования и настройте автоматическое монтирование в /etc/fstab
 ```
-mkdir -p /raid5 
+mkdir -p /raid0 
 ```
 ```
-echo “/dev/md0 /raid5 ext4 defaults 0 0” | tee -a /etc/fstab  
+echo “/dev/md0 /raid0 ext4 defaults 0 0” | tee -a /etc/fstab  
 ```
 Монтируем файловую систему
 ```
 mount -a
 ```
-!!ATTENTION!! нужно отобразите информацию об этом в отчете !!ATTENTION!!
 Если предупреждает о daemon-reload, пишем следующее
 ```
 systemctl daemon-reload
@@ -310,16 +309,16 @@ apt install -y nfs-kernel-server
 > Должен был быть установлен в рекомендациях
 
 ```
-mkdir –p /raid5/nfs          
+mkdir –p /raid0/nfs          
 ```
 ```
-chmod 777 /raid5/nfs/        
+chmod 777 /raid0/nfs/        
 ```
 ```
 nano /etc/exports
 ```
 
-![изображение](https://github.com/user-attachments/assets/aa8401a0-c3c6-46a6-b8b6-bd62a5084791)
+![image](https://github.com/user-attachments/assets/0421f770-18b3-42ea-8b59-36d43cd476f4)
 
 
 
@@ -348,11 +347,9 @@ mkdir -p /mnt/nfs
 ```
 nano /etc/fstab
 ```
-**_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
 
-![изображение](https://github.com/user-attachments/assets/7886c228-a5b8-4617-a0bf-2db3569b46d0)
+![image](https://github.com/user-attachments/assets/96e0faee-c7eb-43bf-afcb-f8220becf8ee)
 
-**_!!ATTENTION!! данный скриншот автомонтирования нужно отобразить в отчете !!ATTENTION!!_**
 
 
 ```
@@ -462,7 +459,7 @@ nano /etc/ansible/hosts
 ```
 ```
 [hq]
-HQ-SRV ansible_host=sshuser@hq-srv.au-team.irpo ansible_port=2024
+HQ-SRV ansible_host=sshuser@hq-srv.au-team.irpo ansible_port=3015
 HQ-CLI ansible_host=hq-cli.au-team.irpo 
 HQ-RTR ansible_host=hq-rtr.au-team.irpo
 
@@ -476,7 +473,7 @@ ssh-keygen -t rsa -b 2048
 ```
 ```
 ssh-copy-id hq-rtr.au-team.irpo                                                  // пароль toor
-ssh-copy-id -p 2024 sshuser@hq-srv.au-team.irpo                                  // пароль P@ssw0rd
+ssh-copy-id -p 3015 sshuser@hq-srv.au-team.irpo                                  // пароль P@ssw0rd
 ssh-copy-id hq-cli.au-team.irpo                                                  // пароль P@ssw0rd  
 ssh-copy-id br-rtr.au-team.irpo                                                  // пароль toor
 ```
