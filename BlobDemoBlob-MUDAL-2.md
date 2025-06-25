@@ -734,7 +734,7 @@ chain prerouting {
 
 
 
-![image](https://github.com/user-attachments/assets/76b932cc-9eae-4a3a-89e1-67a7ad183b22)
+![image](https://github.com/user-attachments/assets/24ee9960-7db3-4f7c-910c-09e347146022)
 
 ```
 systemctl restart nftables
@@ -753,7 +753,7 @@ nano /etc/nftables.conf
 ```
 
 
-![image](https://github.com/user-attachments/assets/0c661a50-3fbf-47ca-b57f-62d87e43cf6c)
+![image](https://github.com/user-attachments/assets/340b9f89-783e-4815-8655-fb0fc066acce)
 
 ```
 systemctl restart nftables
