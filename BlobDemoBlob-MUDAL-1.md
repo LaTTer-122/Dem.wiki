@@ -10,12 +10,12 @@ nano /etc/network/interfaces
 ```
 auto ens18
 iface ens18 inet static
-address 172.16.4.2/28   
-gateway 172.16.4.1
+address 172.16.40.2/28   
+gateway 172.16.40.1
 
 auto ens19
 iface ens19 inet static
-address 192.168.100.1/26
+address 192.168.100.1/27
 
 auto ens20
 iface ens20 inet static
@@ -26,11 +26,14 @@ iface tun0 inet tunnel
    mode gre
    address 172.16.100.1
    netmask 255.255.255.252
-   local 172.16.4.2
-   endpoint 172.16.5.2
+   local 172.16.40.2
+   endpoint 172.16.50.2
    ttl 255
 ```
 **_!!ATTENTION!! нужно отобразить скриншот туннеля в отчете !!ATTENTION!!_**
+
+![image](https://github.com/user-attachments/assets/0b8d5a81-6ced-4480-9a8e-213b7703e5e5)
+
 ```
 systemctl restart networking
 ```
