@@ -521,7 +521,6 @@ nano /etc/logrotate.d/rsyslog
         notifempty
         create 0644 root root
         rotate 4
-        dateext
 }
 ```
 Должно получится так:
@@ -921,7 +920,7 @@ cat /etc/ansible/NETWORK_INFO/BR-RTR/iptablesRules
 ```
 Результаты должны быть подобными:
 
-![изображение](https://github.com/user-attachments/assets/f1770d75-3dd1-4686-a98e-7dc57151f1c5)
+![image](https://github.com/user-attachments/assets/de995d47-84bd-4ddb-a992-435983f20736)
 
 Все.
 
