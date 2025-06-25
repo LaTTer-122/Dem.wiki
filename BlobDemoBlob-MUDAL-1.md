@@ -351,6 +351,9 @@ hostnamectl set-hostname hq-cli.au-team.irpo; exec bash
 timedatectl set-timezone Asia/Yekaterinburg
 ```
 
+![image](https://github.com/user-attachments/assets/736c706f-787f-4ad1-85fb-4b292b6427d3)
+
+
 **ОБЯЗАТЕЛЬНО СТОПАЕМ И ВКЛЮЧАЕМ КЛИШКУ ЧТОБЫ НЕ ВТЫКАЛА**
 
 
