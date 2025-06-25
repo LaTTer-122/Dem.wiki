@@ -227,6 +227,9 @@ chmod +x /opt/import_users.sh
 /opt/import_users.sh
 ```
 
+> Можно на BR-SRV скачать: apt install –y mariadb-*
+
+
 # 2. RAID_NOSHADOW LEGENDS
 ## HQ-SRV 
 
@@ -602,6 +605,9 @@ volumes:
 ```
 apt install -y mariadb-*
 ```
+
+> Должен был быть установлен в рекомендациях
+
 ```
 docker volume create dbvolume
 ```
