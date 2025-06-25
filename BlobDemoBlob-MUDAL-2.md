@@ -475,7 +475,7 @@ HQ-RTR ansible_host=hq-rtr.au-team.irpo
 [br]
 BR-RTR ansible_host=br-rtr.au-team.irpo
 ```
-![image](https://github.com/user-attachments/assets/2baa12aa-d77e-4397-bb3d-2079f4dac56b)
+![image](https://github.com/user-attachments/assets/0ae7b444-7646-4211-8809-2abadfc01234)
 
 ```
 ssh-keygen -t rsa -b 2048
