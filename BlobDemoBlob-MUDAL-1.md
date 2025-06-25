@@ -94,7 +94,7 @@ vtysh
 **_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
 
 
-![image](https://github.com/user-attachments/assets/2831c785-4e39-4e00-a9ae-41ac1a26f23a)  
+![image](https://github.com/user-attachments/assets/3f4894c9-b281-4d27-8259-1b3695dbd55c)
 
 ![image](https://github.com/user-attachments/assets/e5ead756-518f-4e56-bc2e-73251aaaedf1)
 
@@ -204,8 +204,7 @@ vtysh
 **_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
 
 
-![image](https://github.com/user-attachments/assets/6f70bf1e-806f-4bfe-88ed-d60c75d269ce)
-
+![image](https://github.com/user-attachments/assets/bcdde0e9-9d4a-4653-b1e3-ef62fafea27f)
 ![image](https://github.com/user-attachments/assets/af906929-5a30-4d51-a1ae-f276b0a7c6e5)
 
 **_!!ATTENTION!! нужно отобразить скриншот конфига frr с паролем в отчете (sh run) !!ATTENTION!!_**
