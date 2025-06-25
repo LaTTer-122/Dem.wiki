@@ -609,7 +609,7 @@ volumes:
 apt install -y mariadb-*
 ```
 
-> Должен был быть установлен в рекомендациях
+> Должна была быть установлена в рекомендациях
 
 ```
 docker volume create dbvolume
@@ -799,7 +799,7 @@ apt install -y php php8.2 php-curl php-zip php-xml libapache2-mod-php php-mysql 
 apt install -y mariadb-* -y
 ```
 
-> Должен был быть установлен в рекомендациях
+> Должна была быть установлена в рекомендациях
 
 Далее необходимо поменять 1000 на 5000 в php.ini . Поскольку, если сделать это позже, то ничего не запуститься.
 ```
